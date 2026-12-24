@@ -11,110 +11,206 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
-:root{--bg:#fafbfd;--bg-warm:#f8f6f3;--bg-card:#fff;--bg-input:#f4f5f7;--accent:#4f46e5;--accent-light:#818cf8;--accent-bg:rgba(79,70,229,.06);--green:#059669;--green-light:#d1fae5;--amber:#d97706;--rose:#e11d48;--cyan:#0891b2;--violet:#7c3aed;--text:#1e293b;--text-sec:#64748b;--text-mut:#94a3b8;--border:#e2e8f0;--border-light:#f1f5f9;--shadow-sm:0 1px 3px rgba(0,0,0,.06);--shadow:0 4px 16px rgba(0,0,0,.06);--shadow-lg:0 8px 30px rgba(0,0,0,.08);--radius:16px;--radius-sm:10px}
-*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-body{font-family:'Source Sans 3',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
-body::before{content:'';position:fixed;top:0;left:0;right:0;height:280px;background:linear-gradient(180deg,rgba(79,70,229,.03) 0%,rgba(8,145,178,.015) 40%,transparent 100%);pointer-events:none;z-index:0}
-.dot-bg{position:fixed;top:0;left:0;right:0;bottom:0;background-image:radial-gradient(circle,rgba(79,70,229,.03) 1px,transparent 1px);background-size:30px 30px;pointer-events:none;z-index:0}
-#sticky-header{position:fixed;top:0;left:0;right:0;z-index:102;background:rgba(255,255,255,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(226,232,240,.7);padding:14px 24px 10px;transition:all .3s;display:none;box-shadow:0 2px 12px rgba(0,0,0,.04)}
-#sticky-header.compact{padding:10px 24px 8px}
-#sticky-header .ht{font-family:'Playfair Display',serif;font-size:1.15em;color:var(--accent);line-height:1.2}
-#sticky-header.compact .ht{font-size:1.05em}
-#sticky-header .hs{font-size:.78em;color:var(--text-sec);margin-top:2px}
-#sticky-header.compact .hs{font-size:.72em}
-#sticky-header .hi{font-size:.72em;color:var(--text-mut);margin-top:3px;line-height:1.4;max-height:3.0em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-overflow:ellipsis;transition:max-height .3s}
-#sticky-header.compact .hi{max-height:2.8em;font-size:.68em;-webkit-line-clamp:2}
-#progress-container{position:fixed;top:0;left:0;right:0;z-index:101;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);padding:0;display:none}
-#pbo{height:14px;background:var(--border-light);width:100%;border-radius:0 0 7px 7px;overflow:hidden;position:relative;box-shadow:inset 0 1px 3px rgba(0,0,0,.08)}
-#pbi{height:100%;width:0%;background:linear-gradient(90deg,#ef4444,#f97316,#eab308,#22c55e,#3b82f6,#8b5cf6);transition:width .5s cubic-bezier(.4,0,.2,1);border-radius:0 7px 7px 0;position:relative;box-shadow:0 2px 8px rgba(79,70,229,.25),inset 0 1px 0 rgba(255,255,255,.3);overflow:hidden}
-#pbi::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:shimmer 2.2s infinite}
-@keyframes shimmer{0%{left:-100%}100%{left:100%}}
-#pbi-pct{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:'JetBrains Mono',monospace;font-size:.6em;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4);white-space:nowrap;z-index:2}
-#sticky-footer{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-top:1px solid var(--border);padding:10px 24px;display:none}
-#sticky-footer .sf-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:820px;margin:0 auto}
-#sticky-footer .sf-cnt{font-family:'JetBrains Mono',monospace;font-size:.78em;color:var(--text-sec);white-space:nowrap}
-.ctn{max-width:820px;margin:0 auto;padding:20px;padding-bottom:80px;position:relative;z-index:1}
-.ws{text-align:center;padding:40px 20px;animation:fu .7s ease}
-.ws h1{font-family:'Playfair Display',serif;font-size:2.4em;color:var(--text);margin-bottom:8px;line-height:1.15}
-.ws h1 span{color:var(--accent)}
-.ws .ci{font-size:3em;display:block;margin-bottom:14px;animation:pu 2.5s infinite}
-@keyframes pu{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-.ws p{color:var(--text-sec);font-size:1.02em;line-height:1.7;max-width:560px;margin:0 auto 22px}
-.uf{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;max-width:480px;margin:0 auto 22px;box-shadow:var(--shadow-sm)}
-.uf label{display:block;font-size:.75em;color:var(--text-mut);margin-bottom:4px;text-transform:uppercase;letter-spacing:1.2px;font-weight:700}
-.uf input,.uf select{width:100%;padding:10px 13px;background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-family:'Source Sans 3',sans-serif;font-size:1em;margin-bottom:13px;outline:none;transition:border .3s}
-.uf input:focus,.uf select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:11px 26px;border:none;border-radius:var(--radius-sm);font-family:'Source Sans 3',sans-serif;font-weight:700;font-size:.92em;cursor:pointer;transition:all .25s}
-.btn-p{background:var(--accent);color:#fff;box-shadow:0 2px 10px rgba(79,70,229,.2)}.btn-p:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(79,70,229,.3)}
-.btn-s{background:var(--bg-card);color:var(--text);border:1px solid var(--border)}.btn-s:hover{border-color:var(--accent);background:var(--accent-bg)}
-.btn-sm{padding:7px 14px;font-size:.8em}
-.btn-g{background:var(--green);color:#fff}.btn-g:hover{box-shadow:0 4px 14px rgba(5,150,105,.3)}
-.hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0}
-.qsc{background:var(--bg-card);border:1.5px solid var(--border);border-radius:var(--radius);padding:18px;cursor:pointer;transition:all .3s;position:relative;box-shadow:var(--shadow-sm)}
-.qsc:hover{transform:translateY(-3px);border-color:var(--accent-light);box-shadow:var(--shadow)}
-.qsc .qi{font-size:1.6em;display:block;margin-bottom:6px}.qsc .qn{font-weight:700;font-size:.85em;margin-bottom:2px}.qsc .qd{font-size:.72em;color:var(--text-sec);line-height:1.4}
-.qsc .qb{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.62em;font-weight:800}
-.qb.ok{background:var(--green-light);color:var(--green)}.qb.no{background:var(--bg-input);color:var(--text-mut)}
-.qsc.done{border-color:var(--green);background:linear-gradient(135deg,#f0fdf4,#f0f9ff)}.qsc.done .qn{color:var(--green)}
-.blk-label{font-size:.72em;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-mut);margin:18px 0 6px;text-align:left}
-@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-.qsec{animation:fu .4s ease}
-.qc{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin-bottom:10px;transition:all .4s;position:relative;overflow:hidden;box-shadow:var(--shadow-sm)}
-.qc::after{content:'';position:absolute;top:0;left:0;width:0;height:100%;transition:width .5s;z-index:0}
-.qc.ans::after{width:100%;background:linear-gradient(135deg,rgba(219,234,254,.5),rgba(209,250,229,.3))}
-.qc.ans{border-color:var(--accent-light)}.qc>*{position:relative;z-index:1}
-.qc .qnum{font-family:'JetBrains Mono',monospace;font-size:.68em;color:var(--accent);font-weight:600;margin-bottom:4px}
-.qc.ans .qnum::after{content:' \2713';color:var(--green);font-weight:800;animation:pi .3s ease}
-@keyframes pi{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
-.qc .qt{font-size:.95em;line-height:1.55;margin-bottom:10px}
-.ls{display:flex;gap:5px;flex-wrap:wrap}
-.lo{flex:1;min-width:60px;text-align:center;padding:8px 4px;background:var(--bg-input);border:2px solid transparent;border-radius:var(--radius-sm);cursor:pointer;transition:all .2s;user-select:none}
-.lo:hover{border-color:var(--accent-light);background:#eef2ff;transform:translateY(-1px)}
-.lo.sel{border-color:var(--accent);background:linear-gradient(135deg,#eef2ff,#ede9fe)}
-.lo .lv{font-family:'JetBrains Mono',monospace;font-size:1.2em;font-weight:700;color:var(--accent);display:block;margin-bottom:1px}
-.lo .ll{font-size:.58em;color:var(--text-sec);text-transform:uppercase;letter-spacing:.3px;font-weight:700}
-.tb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;padding:10px;background:var(--bg-card);border-radius:var(--radius-sm);border:1px solid var(--border)}
-.tb .btn{font-size:.76em;padding:6px 12px}
-.rp{animation:fu .5s ease}
-.rc{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:16px;box-shadow:var(--shadow-sm)}
-.rc h3{font-family:'Playfair Display',serif;font-size:1.12em;margin-bottom:10px;color:var(--accent)}
-.sbc{margin-bottom:10px}.sbl{display:flex;justify-content:space-between;margin-bottom:3px;font-size:.8em}
-.sbl span:first-child{color:var(--text);font-weight:600}.sbl span:last-child{color:var(--accent);font-family:'JetBrains Mono',monospace;font-weight:600}
-.sb{height:8px;background:var(--bg-input);border-radius:4px;overflow:hidden}
-.sbf{height:100%;border-radius:4px;transition:width 1s cubic-bezier(.4,0,.2,1);background:linear-gradient(90deg,var(--accent),var(--accent-light))}
-.cc{position:relative;height:280px;margin:14px 0}
-.nt{font-size:.9em;line-height:1.85;color:var(--text-sec);padding:20px;background:var(--bg-warm);border-radius:var(--radius-sm);border-left:4px solid var(--accent)}
-.mo{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.3);backdrop-filter:blur(4px);z-index:300;display:none;align-items:center;justify-content:center;padding:20px}
-.mo.act{display:flex}
-.mc{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);max-width:700px;width:100%;max-height:80vh;overflow-y:auto;padding:24px;box-shadow:var(--shadow-lg)}
-.mc h2{font-family:'Playfair Display',serif;margin-bottom:10px;color:var(--accent)}
-.mc textarea{width:100%;min-height:280px;background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:.75em;padding:12px;resize:vertical;outline:none}
-.st{position:fixed;bottom:70px;right:18px;z-index:200;background:var(--bg-card);border:1px solid var(--border);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.1em;transition:all .3s;box-shadow:var(--shadow)}
-.st:hover{border-color:var(--accent);transform:scale(1.08)}
-.prompt-box{background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;margin-bottom:12px;position:relative}
-.prompt-box pre{font-size:.75em;white-space:pre-wrap;line-height:1.6;color:var(--text-sec);font-family:'JetBrains Mono',monospace}
-.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--text);color:#fff;padding:10px 22px;border-radius:var(--radius-sm);font-size:.84em;font-weight:600;opacity:0;transition:all .4s;z-index:500;pointer-events:none}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.ph{display:none;text-align:center;margin-bottom:24px;padding-bottom:14px;border-bottom:3px solid var(--accent)}.ph h1{color:var(--accent);font-family:'Playfair Display',serif;font-size:1.6em}.ph p{color:var(--text-sec);margin-top:3px}
-.nb{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding:14px 18px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);position:sticky;bottom:10px;z-index:10}
-.nc{font-family:'JetBrains Mono',monospace;font-size:.82em;color:var(--text-sec);font-weight:600}
-#sticky-header .sn{display:none;align-items:center;gap:10px;margin-top:8px}
-@media print{body{background:#fff!important}body::before,.dot-bg{display:none!important}.tb,.st,#sticky-header,#sticky-footer,.no-print,.toast,.nb{display:none!important}.ctn{max-width:100%;padding:8px}.rc{break-inside:avoid;box-shadow:none!important}.ph{display:block!important}.cc{height:250px!important}}
-@media(max-width:600px){.ws h1{font-size:1.5em}.ls{flex-direction:column}.lo{min-width:unset}.hub-grid{grid-template-columns:1fr}.ctn{padding:10px;padding-bottom:80px}#sticky-footer .sf-bar{flex-wrap:wrap;justify-content:center}}
+:root {
+  --bg:#fafbfd;--bg-warm:#f8f6f3;--bg-card:#ffffff;--bg-input:#f4f5f7;
+  --accent:#4f46e5;--accent-light:#818cf8;--accent-bg:rgba(79,70,229,0.06);
+  --green:#059669;--green-light:#d1fae5;--amber:#d97706;--rose:#e11d48;--cyan:#0891b2;--violet:#7c3aed;
+  --text:#1e293b;--text-sec:#64748b;--text-mut:#94a3b8;
+  --border:#e2e8f0;--border-light:#f1f5f9;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.06);--shadow:0 4px 16px rgba(0,0,0,0.06);--shadow-lg:0 8px 30px rgba(0,0,0,0.08);
+  --radius:16px;--radius-sm:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;overscroll-behavior-y:contain;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;overscroll-behavior-y:contain;}
+body::before{content:'';position:fixed;top:0;left:0;right:0;height:280px;background:linear-gradient(180deg,rgba(79,70,229,0.03) 0%,rgba(8,145,178,0.015) 40%,transparent 100%);pointer-events:none;z-index:0;}
+.dot-bg{position:fixed;top:0;left:0;right:0;bottom:0;background-image:radial-gradient(circle,rgba(79,70,229,0.03) 1px,transparent 1px);background-size:30px 30px;pointer-events:none;z-index:0;}
+
+#sticky-header{z-index:102;background:rgba(255,255,255,0.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(226,232,240,0.7);padding:14px 24px 10px;transition:all .3s;display:none;box-shadow:0 2px 12px rgba(0,0,0,0.04);}
+#sticky-header.compact{padding:10px 24px 8px;}
+#sticky-header .ht{font-family:'Playfair Display',serif;font-size:1.15em;color:var(--accent);line-height:1.2;}
+#sticky-header.compact .ht{font-size:1.05em;}
+#sticky-header .hs{font-size:.78em;color:var(--text-sec);margin-top:2px;}
+#sticky-header.compact .hs{font-size:.72em;}
+#sticky-header .hi{font-size:.72em;color:var(--text-mut);margin-top:3px;line-height:1.4;max-height:3.0em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-overflow:ellipsis;transition:max-height .3s;}
+#sticky-header.compact .hi{max-height:2.8em;font-size:.68em;-webkit-line-clamp:2;}
+
+#progress-container{z-index:101;background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);padding:0;position:relative;}
+#progress-container #svBadgeWrap{position:absolute;top:-28px;right:10px;z-index:102;pointer-events:none;display:none;}
+#progress-container #svBadgeWrap.show{display:block;}
+#pbo{height:14px;background:var(--border-light);width:100%;border-radius:0 0 7px 7px;overflow:hidden;position:relative;box-shadow:inset 0 1px 3px rgba(0,0,0,0.08);}
+#pbi{height:100%;width:0%;background:linear-gradient(90deg,#ef4444,#f97316,#eab308,#22c55e,#3b82f6,#8b5cf6);transition:width .5s cubic-bezier(.4,0,.2,1);border-radius:0 7px 7px 0;position:relative;box-shadow:0 2px 8px rgba(79,70,229,0.25),inset 0 1px 0 rgba(255,255,255,0.3);overflow:hidden;}
+#pbi::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent);animation:shimmer 2.2s infinite;}
+@keyframes shimmer{0%{left:-100%;}100%{left:100%;}}
+#pbi-pct{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:'JetBrains Mono',monospace;font-size:.6em;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,0.4);white-space:nowrap;z-index:2;}
+
+.ctn{max-width:820px;margin:0 auto;padding:20px;position:relative;z-index:1;}
+
+.ws{text-align:center;padding:48px 20px;animation:fu .7s ease;}
+.ws h1{font-family:'Playfair Display',serif;font-size:2.5em;color:var(--text);margin-bottom:8px;line-height:1.15;}
+.ws h1 span{color:var(--accent);}
+.ws .ci{font-size:3.2em;display:block;margin-bottom:14px;animation:pu 2.5s infinite;}
+@keyframes pu{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
+.ws p{color:var(--text-sec);font-size:1.05em;line-height:1.7;max-width:560px;margin:0 auto 26px;}
+.uf{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:26px;max-width:460px;margin:0 auto 26px;box-shadow:var(--shadow-sm);}
+.uf label{display:block;font-size:.75em;color:var(--text-mut);margin-bottom:4px;text-transform:uppercase;letter-spacing:1.2px;font-weight:700;}
+.uf input{width:100%;padding:10px 13px;background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-family:'Source Sans 3',sans-serif;font-size:1em;margin-bottom:13px;outline:none;transition:border .3s;}
+.uf input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg);}
+
+.btn{display:inline-flex;align-items:center;gap:6px;padding:11px 26px;border:none;border-radius:var(--radius-sm);font-family:'Source Sans 3',sans-serif;font-weight:700;font-size:.92em;cursor:pointer;transition:all .25s;}
+.btn-p{background:var(--accent);color:#fff;box-shadow:0 2px 10px rgba(79,70,229,.2);}
+.btn-p:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(79,70,229,.3);}
+.btn-s{background:var(--bg-card);color:var(--text);border:1px solid var(--border);}
+.btn-s:hover{border-color:var(--accent);background:var(--accent-bg);}
+.btn-sm{padding:7px 14px;font-size:.8em;}
+.btn-g{background:var(--green);color:#fff;}
+.btn-g:hover{box-shadow:0 4px 14px rgba(5,150,105,.3);}
+
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0;}
+.qsc{background:var(--bg-card);border:1.5px solid var(--border);border-radius:var(--radius);padding:20px;cursor:pointer;transition:all .3s;position:relative;box-shadow:var(--shadow-sm);}
+.qsc:hover{transform:translateY(-3px);border-color:var(--accent-light);box-shadow:var(--shadow);}
+.qsc .qi{font-size:1.7em;display:block;margin-bottom:8px;}
+.qsc .qn{font-weight:700;font-size:.9em;margin-bottom:3px;}
+.qsc .qd{font-size:.76em;color:var(--text-sec);line-height:1.4;}
+.qsc .qb{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.68em;font-weight:800;}
+.qb.ok{background:var(--green-light);color:var(--green);}
+.qb.no{background:var(--bg-input);color:var(--text-mut);}
+.qsc.done{border-color:var(--green);background:linear-gradient(135deg,#f0fdf4,#f0f9ff);box-shadow:0 2px 12px rgba(5,150,105,.08);}
+.qsc.done .qn{color:var(--green);}
+
+@keyframes fu{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.qsec{animation:fu .4s ease;}
+.qc{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-bottom:10px;transition:all .4s;position:relative;overflow:hidden;box-shadow:var(--shadow-sm);}
+.qc::after{content:'';position:absolute;top:0;left:0;width:0;height:100%;transition:width .5s;z-index:0;}
+.qc.ans::after{width:100%;background:linear-gradient(135deg,rgba(219,234,254,.5),rgba(209,250,229,.3));}
+.qc.ans{border-color:var(--accent-light);box-shadow:0 2px 10px rgba(79,70,229,.06);}
+.qc>*{position:relative;z-index:1;}
+.qc .qnum{font-family:'JetBrains Mono',monospace;font-size:.7em;color:var(--accent);font-weight:600;margin-bottom:5px;letter-spacing:.5px;}
+.qc.ans .qnum::after{content:' ✓';color:var(--green);font-weight:800;animation:pi .3s ease;}
+@keyframes pi{from{transform:scale(0);opacity:0;}to{transform:scale(1);opacity:1;}}
+.qc .qt{font-size:.98em;line-height:1.55;margin-bottom:12px;}
+
+.ls{display:flex;gap:5px;flex-wrap:wrap;}
+.lo{flex:1;min-width:65px;text-align:center;padding:9px 5px;background:var(--bg-input);border:2px solid transparent;border-radius:var(--radius-sm);cursor:pointer;transition:all .2s;user-select:none;}
+.lo:hover{border-color:var(--accent-light);background:#f0f0ff;transform:translateY(-1px);}
+.lo.sel{border-color:var(--accent);background:linear-gradient(135deg,#eef2ff,#ede9fe);box-shadow:0 0 0 2px var(--accent-bg);}
+.lo .lv{font-family:'JetBrains Mono',monospace;font-size:1.25em;font-weight:700;color:var(--accent);display:block;margin-bottom:1px;}
+.lo .ll{font-size:.62em;color:var(--text-sec);text-transform:uppercase;letter-spacing:.3px;font-weight:700;}
+.lo.sel .lv,.lo.sel .ll{color:var(--accent);}
+.lo .li{display:block;font-size:1.1em;line-height:1;margin-bottom:3px;color:var(--text-mut);transition:color .2s;}
+.lo.sel .li{color:var(--accent);}
+.lo[data-lv="0"] .li{color:#cbd5e1;}
+.lo[data-lv="1"] .li{color:#94a3b8;}
+.lo[data-lv="2"] .li{color:#64748b;}
+.lo[data-lv="3"] .li{color:var(--accent-light);}
+.lo[data-lv="4"] .li{color:var(--accent);}
+.lo.sel[data-lv] .li{color:var(--accent);}
+
+#toast{position:fixed;bottom:20px;left:20px;z-index:250;background:var(--green);color:#fff;padding:10px 18px;border-radius:var(--radius-sm);font-size:.85em;font-weight:600;box-shadow:0 6px 20px rgba(5,150,105,.35);opacity:0;transform:translateX(-20px);transition:opacity .25s,transform .25s;pointer-events:none;display:flex;align-items:center;gap:8px;}
+#toast.show{opacity:1;transform:translateX(0);}
+#toast.warn{background:var(--amber);box-shadow:0 6px 20px rgba(217,119,6,.35);}
+#toast.err{background:var(--rose);box-shadow:0 6px 20px rgba(225,29,72,.35);}
+
+#svBadge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;background:var(--green-light);color:var(--green);border-radius:12px;font-size:.65em;font-weight:700;font-family:'JetBrains Mono',monospace;letter-spacing:.3px;white-space:nowrap;}
+#svBadge.mem{background:#fef3c7;color:#92400e;}
+#svBadge .dot{width:6px;height:6px;border-radius:50%;background:currentColor;animation:pulsedot 2s infinite;}
+@keyframes pulsedot{0%,100%{opacity:.5;}50%{opacity:1;}}
+
+.rst-banner{background:linear-gradient(135deg,#fef3c7,#fde68a);border:1.5px solid #fbbf24;border-radius:var(--radius);padding:16px 20px;margin-bottom:20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 2px 12px rgba(251,191,36,.15);}
+.rst-banner .rst-ic{font-size:1.6em;}
+.rst-banner .rst-tx{flex:1;min-width:200px;font-size:.88em;color:#78350f;line-height:1.4;}
+.rst-banner .rst-tx strong{color:#451a03;}
+.rst-banner .rst-bt{display:flex;gap:8px;flex-wrap:wrap;}
+
+.nb{display:flex;justify-content:space-between;align-items:center;padding:16px 0;margin-top:14px;border-top:1px solid var(--border);}
+.nc{font-family:'JetBrains Mono',monospace;font-size:.8em;color:var(--text-mut);}
+.tb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;padding:10px;background:var(--bg-card);border-radius:var(--radius-sm);border:1px solid var(--border);box-shadow:var(--shadow-sm);}
+.tb .btn{font-size:.76em;padding:6px 12px;}
+
+.rp{animation:fu .5s ease;}
+.rc{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:26px;margin-bottom:18px;box-shadow:var(--shadow-sm);}
+.rc h3{font-family:'Playfair Display',serif;font-size:1.15em;margin-bottom:12px;color:var(--accent);}
+.sbc{margin-bottom:11px;}
+.sbl{display:flex;justify-content:space-between;margin-bottom:4px;font-size:.82em;}
+.sbl span:first-child{color:var(--text);font-weight:600;}
+.sbl span:last-child{color:var(--accent);font-family:'JetBrains Mono',monospace;font-weight:600;}
+.sb{height:8px;background:var(--bg-input);border-radius:4px;overflow:hidden;}
+.sbf{height:100%;border-radius:4px;transition:width 1s cubic-bezier(.4,0,.2,1);background:linear-gradient(90deg,var(--accent),var(--accent-light));}
+.cc{position:relative;height:300px;margin:18px 0;}
+.nt{font-size:.93em;line-height:1.85;color:var(--text-sec);padding:22px;background:var(--bg-warm);border-radius:var(--radius-sm);border-left:4px solid var(--accent);}
+
+.mo{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.3);backdrop-filter:blur(4px);z-index:300;display:none;align-items:center;justify-content:center;padding:20px;}
+.mo.act{display:flex;}
+.mc{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);max-width:700px;width:100%;max-height:80vh;overflow-y:auto;padding:26px;box-shadow:var(--shadow-lg);}
+.mc h2{font-family:'Playfair Display',serif;margin-bottom:12px;color:var(--accent);}
+.mc textarea{width:100%;min-height:300px;background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:.78em;padding:14px;resize:vertical;outline:none;}
+.mc textarea:focus{border-color:var(--accent);}
+
+.st{position:fixed;bottom:18px;right:18px;z-index:200;background:var(--bg-card);border:1px solid var(--border);border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.15em;transition:all .3s;box-shadow:var(--shadow);}
+.st:hover{border-color:var(--accent);transform:scale(1.08);}
+
+@media print{
+  body{background:#fff!important;}
+  body::before,.dot-bg{display:none!important;}
+  .tb,.nb,.st,#sticky-wrapper,#sticky-header,#progress-container,#sticky-nav,.no-print{display:none!important;}
+  .ctn{max-width:100%;padding:8px;}
+  .rc{background:#fff!important;border:1px solid #ddd!important;break-inside:avoid;page-break-inside:avoid;box-shadow:none!important;}
+  .rc h3{color:#4338ca!important;}
+  .nt{background:#f8f9fa!important;border-left-color:#6366f1!important;color:#374151!important;}
+  .ph{display:block!important;}
+  .cc{height:250px!important;}
+}
+.ph{display:none;text-align:center;margin-bottom:26px;padding-bottom:16px;border-bottom:3px solid var(--accent);}
+.ph h1{color:var(--accent);font-family:'Playfair Display',serif;font-size:1.7em;}
+.ph p{color:var(--text-sec);margin-top:3px;}
+
+@media(max-width:600px){.ws h1{font-size:1.6em;}.ls{flex-direction:column;}.lo{min-width:unset;}.qs{grid-template-columns:1fr 1fr;}.ctn{padding:10px;}#sticky-header .hi{-webkit-line-clamp:1;max-height:1.5em;}}
+@media(max-width:400px){.qs{grid-template-columns:1fr;}}
+input[type="file"]{display:none;}
+#sticky-nav{background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:8px 16px;display:none;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border-light);box-shadow:0 2px 8px rgba(0,0,0,0.03);}
+#sticky-nav .btn{font-size:.78em;padding:7px 14px;}
+.blk-label{font-size:.72em;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-mut);margin:22px 0 -14px;}
+.intro{font-size:.92em;color:var(--text-sec);background:var(--accent-bg);border-left:3px solid var(--accent);padding:10px 14px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;line-height:1.6;margin-top:10px;}
+.sm{font-size:.8em;color:var(--text-sec);line-height:1.55;margin-bottom:12px;}
+.avv{border-color:var(--amber);background:#fffbeb;font-size:.9em;line-height:1.55;padding:16px 20px;}
+.ar{margin:2px 0 20px;padding:12px 0 4px 16px;border-left:2px solid var(--border);font-size:.86em;line-height:1.6;}
+.ar p{margin-bottom:7px;}.ar .sm{font-size:.92em;}
+.cls{display:inline-block;background:var(--bg-input);border-radius:6px;padding:3px 9px;margin:0 6px 6px 0;font-size:.94em;}
+.cls b{font-family:'JetBrains Mono',monospace;font-size:.92em;color:var(--accent);margin-right:3px;}
+@media(max-width:600px){.lo{display:flex;align-items:center;gap:12px;text-align:left;padding:8px 14px;}.lo .li,.lo .lv{margin:0;}.lo .ll{font-size:.78em;}.nb{gap:8px;}.rc{padding:20px 16px;}}
+@media(max-width:600px){#sticky-header .hi{display:none;}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact;}#toast,.mo{display:none!important;}.cls{border:1px solid #ddd;}.blk{break-inside:avoid;page-break-inside:avoid;}.cc{height:auto!important;max-width:560px;margin:14px auto;}.cc canvas{width:100%!important;height:auto!important;}}
 </style>
 </head>
 <body>
 <div class="dot-bg"></div>
-<div class="st" id="sndT" title="Audio on/off" onclick="tglSnd()">&#128266;</div>
-<div id="toast-el" class="toast"></div>
-<div id="sticky-header"><div class="ht" id="hT"></div><div class="hs" id="hS"></div><div class="hi" id="hI"></div><div class="sn" id="stickyNav"></div></div>
-<div id="progress-container"><div id="pbo"><div id="pbi"><span id="pbi-pct">0%</span></div></div></div>
+<div class="st" id="sndT" title="Audio on/off">🔊</div>
+<div id="sticky-wrapper" style="position:sticky;top:0;z-index:100;">
+<div id="sticky-header">
+  <div class="ht" id="hT"></div>
+  <div class="hs" id="hS"></div>
+  <div class="hi" id="hI"></div>
+</div>
+<div id="progress-container"><div id="pbo"><div id="pbi"><span id="pbi-pct"></span></div></div><div id="svBadgeWrap"><div id="svBadge"><span class="dot"></span><span id="svBadgeTxt">Autosave</span></div></div></div>
+<div id="sticky-nav"></div>
+</div>
 <div class="ctn" id="app"></div>
-<div id="sticky-footer" style="display:none"></div>
-<div class="mo" id="opM"><div class="mc"><h2>&#128203; Report Operatore</h2><p style="color:var(--text-sec);margin-bottom:10px;font-size:.84em">Testo strutturato per analisi IA</p><textarea id="opT" readonly></textarea><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn btn-p btn-sm" onclick="cpOp()">&#128203; Copia</button><button class="btn btn-g btn-sm" onclick="exMD()">Markdown</button><button class="btn btn-s btn-sm" onclick="clMo()">Chiudi</button></div></div></div>
-<input type="file" id="impI" accept=".json" onchange="hImp(event)" style="display:none">
+<div id="toast"><span id="toastIc">💾</span><span id="toastTx">Salvato</span></div>
+<div class="mo" id="opM">
+  <div class="mc">
+    <h2>📋 Report Operatore</h2>
+    <p style="color:var(--text-sec);margin-bottom:12px;font-size:.86em;">Testo strutturato per analisi IA. Copia e incolla nel tuo assistente preferito.</p>
+    <textarea id="opT" readonly></textarea>
+    <div style="display:flex;gap:8px;margin-top:12px;">
+      <button class="btn btn-p btn-sm" onclick="cpOp(this)">📋 Copia negli appunti</button>
+      <button class="btn btn-s btn-sm" onclick="clMo()">Chiudi</button>
+    </div>
+  </div>
+</div>
+<input type="file" id="impI" accept=".json" onchange="hImp(event)">
 <script>
-/* ===== QUESTIONNAIRE DATA ===== */
+// Scala usata solo per le Esperienze Formative (Storia Formativa, domande 17-21)
+const SC_ESP=[{v:0,l:'Mai'},{v:1,l:'Una volta'},{v:2,l:'Due o tre volte'},{v:3,l:'Più volte'},{v:4,l:'Con continuità'}];
 const Q=[
 
 /* ---- BLOCCO 1: STRATEGIE COMPORTAMENTALI ED EMOTIVE ---- */
@@ -136,27 +232,25 @@ items:[
 areas:{
 'Ricerca di aiuto':{d:'Tendenza a coinvolgere altri nel fronteggiamento.',i:[1,4,5,7,9,11],m:24},
 'Progettualità':{d:'Capacità di pianificare strategie autonome.',i:[2,3,6,8,10,12],m:24}}},
-
 {id:'coping',title:'Stili di Coping',subtitle:'Quali strategie usi sotto pressione?',instruction:'Indica quanto ciascuna affermazione descrive il tuo comportamento abituale nelle situazioni difficili.',icon:'⚙️',
 scale:[{v:0,l:'Mai'},{v:1,l:'Raramente'},{v:2,l:'A volte'},{v:3,l:'Spesso'},{v:4,l:'Sempre'}],
 items:[
 {n:1,t:'Cerco attivamente informazioni per risolvere un problema',a:'Attivo'},
-{n:2,t:'Tendo a rimandare sperando che si risolva da sola',a:'Evitante',r:true},
+{n:2,t:'Tendo a rimandare sperando che la situazione si risolva da sola',a:'Evitante'},
 {n:3,t:'Cerco attività rilassanti quando sono stressato/a',a:'Emotivo'},
 {n:4,t:'Cambio strategia se la prima non funziona',a:'Attivo'},
-{n:5,t:'Evito situazioni dove potrei fallire',a:'Evitante',r:true},
+{n:5,t:'Evito situazioni dove potrei fallire',a:'Evitante'},
 {n:6,t:'Vedo le difficoltà da una prospettiva diversa',a:'Emotivo'},
 {n:7,t:'Mi attivo subito di fronte a un problema',a:'Attivo'},
-{n:8,t:'Preferisco isolarmi piuttosto che chiedere aiuto',a:'Evitante',r:true},
+{n:8,t:'Preferisco isolarmi piuttosto che chiedere aiuto',a:'Evitante'},
 {n:9,t:'Esprimo le mie emozioni in modo costruttivo',a:'Emotivo'},
 {n:10,t:'Analizzo le cause prima di agire',a:'Attivo'},
-{n:11,t:'Rinuncio facilmente quando le cose si complicano',a:'Evitante',r:true},
+{n:11,t:'Rinuncio facilmente quando le cose si complicano',a:'Evitante'},
 {n:12,t:'Mi concedo pause per ricaricare nei momenti difficili',a:'Emotivo'}],
 areas:{
 'Attivo':{d:'Affrontamento diretto e orientato al problema.',i:[1,4,7,10],m:16},
 'Evitante':{d:'Tendenza a sottrarsi alle difficoltà.',i:[2,5,8,11],m:16,neg:true},
 'Emotivo':{d:'Gestione consapevole delle emozioni.',i:[3,6,9,12],m:16}}},
-
 {id:'locus',title:'Locus of Control',subtitle:'Chi tiene il timone della tua vita?',instruction:'Esprimi il tuo grado di accordo con ciascuna affermazione.',icon:'🧭',
 scale:[{v:0,l:'Falso'},{v:1,l:'Poco vero'},{v:2,l:'Incerto'},{v:3,l:'Vero'},{v:4,l:'Molto vero'}],
 items:[
@@ -164,112 +258,111 @@ items:[
 {n:2,t:'Trovare un buon percorso è più questione di fortuna che di impegno',a:'Esterno'},
 {n:3,t:'Per avere successo occorre valorizzare le proprie competenze',a:'Interno'},
 {n:4,t:'Il successo negli studi dipende soprattutto dalla fortuna',a:'Esterno'},
-{n:5,t:'La flessibilità e la capacità di adattamento sono essenziali per il mio futuro',a:'Interno'},
-{n:6,t:'Ottenere risultati dipende principalmente dalle conoscenze e dagli aiuti esterni',a:'Esterno'},
+{n:5,t:'Chi pianifica il proprio percorso di studi ha più opportunità di chi si affida alle circostanze',a:'Interno'},
+{n:6,t:'Ottenere risultati dipende soprattutto dalle persone che conosci e dagli aiuti che ricevi',a:'Esterno'},
 {n:7,t:'Le mie scelte fanno la differenza nel mio percorso',a:'Interno'},
 {n:8,t:'Le opportunità arrivano per caso, non per merito',a:'Esterno'},
 {n:9,t:'Sono io il principale artefice del mio futuro',a:'Interno'},
-{n:10,t:'Chi conosci conta più di ciò che sai',a:'Esterno'}],
+{n:10,t:'Chi conosci conta più di ciò che sai',a:'Esterno'},
+{n:11,t:'I cambiamenti improvvisi mi spiazzano e faccio fatica a trovare una nuova direzione',a:'Interno'}],
 areas:{
-'Interno':{d:'Convinzione di essere artefice dei propri risultati.',i:[1,3,5,7,9],m:20},
+'Interno':{d:'Convinzione di essere artefice dei propri risultati.',i:[1,3,5,7,9,11],m:24,inv:[11]},
 'Esterno':{d:'Attribuzione dei risultati a fattori esterni.',i:[2,4,6,8,10],m:20}}},
 
 /* ---- BLOCCO 2: PROFILO COGNITIVO E COMPETENZE ---- */
-{id:'cognitivi',title:'Orientamenti Cognitivi',subtitle:'Quanto questi comportamenti ti descrivono?',instruction:'Leggi ogni affermazione e indica con quale frequenza questo comportamento ti rappresenta.',icon:'🧠',
-scale:[{v:0,l:'Per niente'},{v:1,l:'Poco'},{v:2,l:'Abbastanza'},{v:3,l:'Molto'},{v:4,l:'Moltissimo'}],
+{id:'cognitivi',title:'Orientamenti Cognitivi',subtitle:'Quanto questi comportamenti ti descrivono?',instruction:'Leggi ogni frase e scegli quanto ti somiglia. Pensa a cosa fai spontaneamente, anche fuori dallo studio.',icon:'🧠',
+scale:[{v:0,l:'Per niente simile a me'},{v:1,l:'Un po\' simile'},{v:2,l:'Piuttosto simile'},{v:3,l:'Molto simile'},{v:4,l:'Completamente simile'}],
 items:[
-{n:1,t:'Usi mappe, schemi o disegni per orientarti o per ricordare informazioni.',a:'Visuo-Spaziale'},
-{n:2,t:'Leggi, scrivi o giochi con le parole nel tempo libero.',a:'Linguistica'},
-{n:3,t:'Ti accorgi dello stato d\'animo degli altri anche senza che lo dicano.',a:'Interpersonale'},
-{n:4,t:'Riconosci melodie, ritmi o variazioni musicali con facilità.',a:'Musicale'},
-{n:5,t:'Impari più facilmente quando puoi fare qualcosa con le mani o muoverti.',a:'Cinestetica'},
-{n:6,t:'Ti fermi a riflettere su di te, sui tuoi valori e su come stai.',a:'Intrapersonale'},
-{n:7,t:'Affronti rompicapi, puzzle o problemi logici per piacere.',a:'Logico-Matematica'},
-{n:8,t:'Cerchi occasioni per stare a contatto con la natura o con gli animali.',a:'Naturalistica'},
-{n:9,t:'Ti capita di fermarti a chiederti il senso di quello che fai o del perché esisti.',a:'Filosofico-Esistenziale'},
-{n:10,t:'Ricordi facilmente immagini, volti o scenari che hai visto.',a:'Visuo-Spaziale'},
-{n:11,t:'Quando devi spiegare qualcosa, usi le parole più che gesti o disegni.',a:'Linguistica'},
-{n:12,t:'Gestisci le dinamiche di gruppo senza che ti crei tensione.',a:'Interpersonale'},
-{n:13,t:'Suoni uno strumento, canti o hai praticato musica con continuità.',a:'Musicale'},
-{n:14,t:'Controlli bene il tuo corpo in attività che richiedono coordinazione.',a:'Cinestetica'},
-{n:15,t:'Sai riconoscere con chiarezza in cosa sei bravo/a e dove invece fatichi.',a:'Intrapersonale'},
-{n:16,t:'Usi numeri, dati o statistiche per capire o spiegare situazioni.',a:'Logico-Matematica'},
-{n:17,t:'Noti cambiamenti nell\'ambiente naturale che altri tendono a ignorare.',a:'Naturalistica'},
-{n:18,t:'Discuti o approfondisci temi di etica, giustizia o diritti.',a:'Filosofico-Esistenziale'},
-{n:19,t:'Immagini mentalmente oggetti, spazi o situazioni prima di agire.',a:'Visuo-Spaziale'},
-{n:20,t:'Racconti storie o spieghi concetti agli altri trovando le parole giuste.',a:'Linguistica'},
-{n:21,t:'Quando c\'è conflitto in un gruppo, cerchi attivamente una soluzione condivisa.',a:'Interpersonale'},
-{n:22,t:'La musica cambia concretamente il tuo umore o la tua concentrazione.',a:'Musicale'},
-{n:23,t:'Hai bisogno di muoverti o fare qualcosa con le mani per mantenere la concentrazione.',a:'Cinestetica'},
-{n:24,t:'Tieni un diario, scrivi note su di te o ti prendi tempo per riflettere su come stai.',a:'Intrapersonale'},
-{n:25,t:'Cerchi schemi, regole o strutture logiche nei fenomeni che osservi.',a:'Logico-Matematica'},
-{n:26,t:'Classifichi, organizzi o studia elementi del mondo naturale per interesse.',a:'Naturalistica'},
-{n:27,t:'Ti interroghi sul significato profondo degli eventi che ti capitano.',a:'Filosofico-Esistenziale'},
-{n:28,t:'Quando devi seguire istruzioni, preferisci schemi o diagrammi al testo scritto.',a:'Visuo-Spaziale'},
-{n:29,t:'Impari o usi lingue straniere con una certa facilità.',a:'Linguistica'},
-{n:30,t:'Le persone ti cercano spontaneamente per consigli o supporto.',a:'Interpersonale'},
-{n:31,t:'Distingui sfumature sonore — toni, accordi, ritmi — anche senza formazione musicale.',a:'Musicale'},
-{n:32,t:'Impari più efficacemente con simulazioni, role-play o esperienze pratiche dirette.',a:'Cinestetica'},
-{n:33,t:'Riesci a motivarti e a gestire le tue emozioni anche nei momenti difficili.',a:'Intrapersonale'},
-{n:34,t:'Formuli ipotesi e le verifichi raccogliendo dati o osservazioni.',a:'Logico-Matematica'},
-{n:35,t:'Esplori attivamente la diversità degli esseri viventi o degli ecosistemi.',a:'Naturalistica'},
-{n:36,t:'Cerchi conversazioni o letture sui valori fondamentali dell\'esistenza.',a:'Filosofico-Esistenziale'}],
+{n:1,t:'Disegni, schizzi o crei immagini nel tempo libero.',a:'Visuo Spaziale'},
+{n:2,t:'Leggi libri, articoli o saggi nel tempo libero.',a:'Linguistica'},
+{n:3,t:'Ti accorgi dello stato d\'animo degli altri anche senza che lo dicano.',a:'Inter-personale'},
+{n:4,t:'Ascolti musica con attenzione, non solo come sottofondo.',a:'Musicale'},
+{n:5,t:'Ti senti portato/a per attività che richiedono coordinazione fisica, precisione nei movimenti o abilità manuale.',a:'Motorio Cinestetica'},
+{n:6,t:'Ti fermi a riflettere su come ti senti e perché.',a:'Intra-personale'},
+{n:7,t:'Fai calcoli mentali o risolvi problemi numerici anche fuori dallo studio.',a:'Logico Matematica'},
+{n:8,t:'Cerchi occasioni per stare a contatto con la natura o con gli animali.',a:'Naturalista'},
+{n:9,t:'Ti capita di fermarti a chiederti il senso di quello che fai o di come vuoi vivere.',a:'Filosofico Esistenziale'},
+{n:10,t:'Riesci a immaginare mentalmente come apparirebbe un oggetto visto da un altro angolo.',a:'Visuo Spaziale'},
+{n:11,t:'Quando devi spiegare qualcosa, trovi le parole giuste senza fatica.',a:'Linguistica'},
+{n:12,t:'Quando qualcuno ti racconta un problema, riesci a metterti davvero nei suoi panni.',a:'Inter-personale'},
+{n:13,t:'Suoni uno strumento musicale o lo hai praticato con continuità.',a:'Musicale'},
+{n:14,t:'Impari facilmente movimenti nuovi (sport, ballo, gesti tecnici).',a:'Motorio Cinestetica'},
+{n:15,t:'Ti dai obiettivi personali e lavori concretamente per raggiungerli.',a:'Intra-personale'},
+{n:16,t:'Approfondisci concetti di matematica o logica al di là di quello che ti viene richiesto.',a:'Logico Matematica'},
+{n:17,t:'Leggi, guardi documentari o cerchi informazioni su biologia, ecologia o scienze naturali.',a:'Naturalista'},
+{n:18,t:'Pensi o parli spesso di domande grandi: il senso della vita, la giustizia, l\'esistenza.',a:'Filosofico Esistenziale'},
+{n:19,t:'Quando devi organizzare qualcosa, tendi a farlo visivamente (schemi, mappe, layout).',a:'Visuo Spaziale'},
+{n:20,t:'Scrivi storie, diari, testi o contenuti per piacere.',a:'Linguistica'},
+{n:21,t:'Quando c\'è tensione in un gruppo, cerchi di trovare una soluzione che vada bene a tutti.',a:'Inter-personale'},
+{n:22,t:'Componi musica, crei beat o inventi melodie anche solo per te.',a:'Musicale'},
+{n:23,t:'Riesci a fare lavori di precisione con le mani (montare, costruire, usare attrezzi).',a:'Motorio Cinestetica'},
+{n:24,t:'Sai riconoscere con chiarezza in cosa sei bravo/a e dove invece fatichi.',a:'Intra-personale'},
+{n:25,t:'Affronti rompicapi, puzzle o problemi di logica per piacere.',a:'Logico Matematica'},
+{n:26,t:'Quando sei all\'aperto, noti dettagli della natura (piante, animali, paesaggi) che altri ignorano.',a:'Naturalista'},
+{n:27,t:'Hai posizioni chiare su questioni etiche o morali e le argomenti con gli altri.',a:'Filosofico Esistenziale'},
+{n:28,t:'Ricordi facilmente come appare un posto, un volto o un oggetto che hai visto.',a:'Visuo Spaziale'},
+{n:29,t:'Prendi la parola in discussioni, dibattiti o presentazioni senza evitarle.',a:'Linguistica'},
+{n:30,t:'Lavori bene anche con persone molto diverse da te.',a:'Inter-personale'},
+{n:31,t:'Ti accorgi subito quando una canzone cambia ritmo o tono, anche senza saperlo spiegare.',a:'Musicale'},
+{n:32,t:'Costruisci, monti o ripari oggetti con le mani nel tempo libero.',a:'Motorio Cinestetica'},
+{n:33,t:'Riesci a calmarti e a riprendere il controllo quando sei molto agitato/a o stressato/a.',a:'Intra-personale'},
+{n:34,t:'Affronti problemi complessi cercando di capirne la struttura profonda, non solo la soluzione immediata.',a:'Logico Matematica'},
+{n:35,t:'Ti interessi del comportamento degli animali e di come funzionano gli ecosistemi.',a:'Naturalista'},
+{n:36,t:'Cerchi conversazioni su temi profondi: il senso della vita, i valori, il futuro.',a:'Filosofico Esistenziale'}],
 areas:{
-'Visuo-Spaziale':{d:'Pensare per immagini, orientamento spaziale',i:[1,10,19,28],m:16},
-'Linguistica':{d:'Abilità con parole, lettura, scrittura',i:[2,11,20,29],m:16},
-'Interpersonale':{d:'Comprendere e relazionarsi con gli altri',i:[3,12,21,30],m:16},
-'Musicale':{d:'Sensibilità a suoni, ritmi e melodie',i:[4,13,22,31],m:16},
-'Cinestetica':{d:'Apprendere facendo, coordinazione motoria',i:[5,14,23,32],m:16},
-'Intrapersonale':{d:'Consapevolezza profonda di sé',i:[6,15,24,33],m:16},
-'Logico-Matematica':{d:'Ragionamento logico-deduttivo e quantitativo',i:[7,16,25,34],m:16},
-'Naturalistica':{d:'Sensibilità verso natura e ambienti',i:[8,17,26,35],m:16},
-'Filosofico-Esistenziale':{d:'Riflessione su questioni profonde e valoriali',i:[9,18,27,36],m:16}}},
-
-{id:'softskills',title:'Soft Skills Universitarie',subtitle:'Competenze per il successo accademico',instruction:'Valuta il tuo livello attuale in ciascuna competenza. Rispondi in modo autentico.',icon:'💪',
-scale:[{v:0,l:'Per niente'},{v:1,l:'Poco'},{v:2,l:'Abbastanza'},{v:3,l:'Molto'},{v:4,l:'Pienamente'}],
+'Visuo Spaziale':{d:'Capacità di percepire e ricreare immagini mentali.',i:[1,10,19,28],m:16},
+'Linguistica':{d:'Capacità di usare il linguaggio efficacemente.',i:[2,11,20,29],m:16},
+'Inter-personale':{d:'Capacità di comprendere gli altri e interagire.',i:[3,12,21,30],m:16},
+'Musicale':{d:'Sensibilità per ritmo, tono e melodia.',i:[4,13,22,31],m:16},
+'Motorio Cinestetica':{d:'Capacità di usare il corpo in modo abile.',i:[5,14,23,32],m:16},
+'Intra-personale':{d:'Capacità di comprendere se stessi.',i:[6,15,24,33],m:16},
+'Logico Matematica':{d:'Ragionamento logico e problem solving.',i:[7,16,25,34],m:16},
+'Naturalista':{d:'Sensibilità verso il mondo naturale.',i:[8,17,26,35],m:16},
+'Filosofico Esistenziale':{d:'Riflessione su questioni profonde.',i:[9,18,27,36],m:16}}},
+{id:'softskills',title:'Soft Skills Universitarie',subtitle:'Come ti comporti quando studi?',instruction:'Indica quanto ogni frase è simile al tuo modo di comportarti nello studio. Pensa a come ti comporti davvero, non a come vorresti comportarti.',icon:'💪',
+scale:[{v:0,l:'Per niente simile a me'},{v:1,l:'Un po\' simile'},{v:2,l:'Piuttosto simile'},{v:3,l:'Molto simile'},{v:4,l:'Completamente simile'}],
 items:[
-{n:1,t:'Organizzo il mio studio in modo autonomo',a:'Autonomia'},
-{n:2,t:'Rispetto le scadenze e pianifico con anticipo',a:'Gestione tempo'},
-{n:3,t:'Se non supero un esame mi rialzo con determinazione',a:'Resilienza'},
-{n:4,t:'So cercare e valutare informazioni in modo efficace',a:'Ricerca info'},
-{n:5,t:'Collaboro bene nei lavori di gruppo',a:'Lavoro di gruppo'},
-{n:6,t:'Mi sento a mio agio nel parlare in pubblico',a:'Public speaking'},
-{n:7,t:'Analizzo le fonti criticamente prima di usarle',a:'Pensiero critico'},
-{n:8,t:'Mi adatto a nuovi metodi e contesti di studio',a:'Adattabilità'},
-{n:9,t:'Studio anche materie che non mi appassionano',a:'Autonomia'},
-{n:10,t:'Uso un sistema per tracciare gli impegni e le scadenze',a:'Gestione tempo'},
-{n:11,t:'Non mi scoraggio se i risultati non arrivano subito',a:'Resilienza'},
-{n:12,t:'Seleziono fonti affidabili distinguendole da quelle inattendibili',a:'Ricerca info'},
-{n:13,t:'Ascolto punti di vista diversi e integro idee altrui',a:'Lavoro di gruppo'},
-{n:14,t:'So preparare e condurre una presentazione strutturata',a:'Public speaking'},
-{n:15,t:'Metto in discussione le informazioni e cerco prove',a:'Pensiero critico'},
-{n:16,t:'Gestisco bene i cambiamenti improvvisi nel carico di studio',a:'Adattabilità'},
-{n:17,t:'Fisso le priorità giornaliere e le rispetto',a:'Autonomia'},
-{n:18,t:'Non procrastino anche se la scadenza è lontana',a:'Gestione tempo'},
-{n:19,t:'Gestisco l\'ansia da esame in modo efficace',a:'Resilienza'},
-{n:20,t:'So usare strumenti digitali per la ricerca e lo studio',a:'Ricerca info'},
-{n:21,t:'Gestisco i conflitti e le tensioni in un gruppo di lavoro',a:'Lavoro di gruppo'},
-{n:22,t:'Esprimo le idee in modo chiaro e strutturato',a:'Public speaking'},
-{n:23,t:'Formo le mie opinioni su basi razionali e verificabili',a:'Pensiero critico'},
-{n:24,t:'Mi trovo bene sia in presenza che in contesti online',a:'Adattabilità'},
-{n:25,t:'Prendo iniziativa nel mio percorso formativo',a:'Autonomia'},
-{n:26,t:'Suddivido compiti grandi in passi gestibili con scadenze',a:'Gestione tempo'},
-{n:27,t:'Considero le difficoltà come opportunità di crescita',a:'Resilienza'},
-{n:28,t:'So scrivere un testo argomentativo strutturato e documentato',a:'Ricerca info'},
-{n:29,t:'Coordino il lavoro in un progetto di gruppo condiviso',a:'Lavoro di gruppo'},
-{n:30,t:'Rispondo a domande inattese durante presentazioni',a:'Public speaking'},
-{n:31,t:'Distinguo fatti da opinioni e verifico le fonti',a:'Pensiero critico'},
-{n:32,t:'Mi adatto rapidamente a nuovi ambienti e interlocutori',a:'Adattabilità'}],
+{n:1,t:'Decido da solo/a cosa studiare e quando, senza che qualcuno me lo ricordi',a:'Autonomia'},
+{n:2,t:'Consegno compiti e lavori entro la scadenza',a:'Gestione tempo'},
+{n:3,t:'Dopo un brutto voto, nel giro di pochi giorni riprendo a studiare quella materia',a:'Resilienza'},
+{n:4,t:'Se non trovo subito l\'informazione che mi serve, provo a cercarla in un altro modo',a:'Ricerca info'},
+{n:5,t:'Quando in un gruppo nasce una tensione, cerco una soluzione che vada bene a tutti',a:'Lavoro di gruppo'},
+{n:6,t:'Mi sento a mio agio quando devo parlare davanti alla classe o a un pubblico',a:'Public speaking'},
+{n:7,t:'Prima di usare un\'informazione mi chiedo chi l\'ha scritta e perché',a:'Pensiero critico'},
+{n:8,t:'Quando un insegnante cambia metodo, trovo in fretta un modo per seguirlo',a:'Adattabilità'},
+{n:9,t:'Studio anche le materie che non mi appassionano',a:'Autonomia'},
+{n:10,t:'Segno impegni e scadenze su un\'agenda, un calendario o un\'app',a:'Gestione tempo'},
+{n:11,t:'Continuo a impegnarmi anche quando i risultati tardano ad arrivare',a:'Resilienza'},
+{n:12,t:'So riconoscere se un sito o un articolo è affidabile',a:'Ricerca info'},
+{n:13,t:'Se un compagno ha una proposta migliore della mia, cambio la mia',a:'Lavoro di gruppo'},
+{n:14,t:'Preparo una scaletta prima di esporre un argomento',a:'Public speaking'},
+{n:15,t:'Quando leggo un\'affermazione che mi convince, cerco comunque una prova che la confermi',a:'Pensiero critico'},
+{n:16,t:'Se all\'improvviso aumenta il carico di studio, riorganizzo il programma',a:'Adattabilità'},
+{n:17,t:'Quando inizio a studiare decido da quale materia partire e porto a termine quello che avevo deciso',a:'Autonomia'},
+{n:18,t:'Tendo a rimandare lo studio delle materie che non mi piacciono finché non diventa urgente',a:'Gestione tempo'},
+{n:19,t:'Quando l\'ansia prima di una verifica è forte, non riesco a gestirla',a:'Resilienza'},
+{n:20,t:'So usare strumenti digitali per fare ricerche e per studiare',a:'Ricerca info'},
+{n:21,t:'Nei lavori di gruppo mi concentro solo sulla mia parte e non mi interessa come procede il resto',a:'Lavoro di gruppo'},
+{n:22,t:'Riesco a spiegare un argomento complicato in modo che gli altri lo capiscano',a:'Public speaking'},
+{n:23,t:'Cambio opinione quando i dati contraddicono quello che pensavo',a:'Pensiero critico'},
+{n:24,t:'Riesco a studiare bene sia in presenza sia online',a:'Adattabilità'},
+{n:25,t:'Approfondisco argomenti per conto mio, anche se non servono per il voto',a:'Autonomia'},
+{n:26,t:'Suddivido i compiti grandi in passi più piccoli, ciascuno con una scadenza',a:'Gestione tempo'},
+{n:27,t:'Dopo un insuccesso cambio qualcosa nel mio modo di studiare',a:'Resilienza'},
+{n:28,t:'Quando scrivo un testo, indico da dove ho preso le informazioni',a:'Ricerca info'},
+{n:29,t:'Mi capita di coordinare il lavoro quando c\'è un progetto di gruppo',a:'Lavoro di gruppo'},
+{n:30,t:'Riesco a rispondere a una domanda che non mi aspettavo durante un\'interrogazione o una presentazione',a:'Public speaking'},
+{n:31,t:'Distinguo i fatti dalle opinioni quando leggo o ascolto una notizia',a:'Pensiero critico'},
+{n:32,t:'In un ambiente nuovo, con persone che non conosco, mi sento a mio agio in poco tempo',a:'Adattabilità'}],
 areas:{
 'Autonomia':{d:'Organizzazione autonoma dello studio',i:[1,9,17,25],m:16},
-'Gestione tempo':{d:'Pianificazione e rispetto delle scadenze',i:[2,10,18,26],m:16},
-'Resilienza':{d:'Gestione di fallimenti e stress',i:[3,11,19,27],m:16},
+'Gestione tempo':{d:'Pianificazione e rispetto delle scadenze',i:[2,10,18,26],m:16,inv:[18]},
+'Resilienza':{d:'Gestione di fallimenti e stress',i:[3,11,19,27],m:16,inv:[19]},
 'Ricerca info':{d:'Cercare e valutare informazioni in modo critico',i:[4,12,20,28],m:16},
-'Lavoro di gruppo':{d:'Collaborazione efficace nei team',i:[5,13,21,29],m:16},
+'Lavoro di gruppo':{d:'Collaborazione efficace nei team',i:[5,13,21,29],m:16,inv:[21]},
 'Public speaking':{d:'Comunicazione orale e presentazioni',i:[6,14,22,30],m:16},
 'Pensiero critico':{d:'Analisi critica e valutazione razionale',i:[7,15,23,31],m:16},
 'Adattabilità':{d:'Flessibilità verso nuovi contesti e metodi',i:[8,16,24,32],m:16}}},
-
 {id:'apprendimento',title:'Stili di Apprendimento',subtitle:'Come impara meglio la tua mente?',instruction:'Le seguenti affermazioni descrivono diversi modi di apprendere. Indica con quale frequenza ti riconosci in ciascun comportamento.',icon:'🧩',
 scale:[{v:0,l:'Mai'},{v:1,l:'Raramente'},{v:2,l:'Qualche volta'},{v:3,l:'Spesso'},{v:4,l:'Sempre'}],
 items:[
@@ -300,7 +393,7 @@ areas:{
 'Pragmatico':{d:'Impara applicando nella pratica con obiettivi concreti',i:[4,8,12,16,20],m:20}}},
 
 /* ---- BLOCCO 3: STORIA, PASSIONI E INTERESSI ---- */
-{id:'storia',title:'Storia Formativa',subtitle:'Il tuo percorso scolastico',instruction:'Rispondi pensando alla tua esperienza scolastica concreta. Considera tutto il percorso, non solo gli ultimi mesi.',icon:'📚',
+{id:'storia',title:'Storia Formativa',subtitle:'Il tuo percorso scolastico',instruction:'Pensa a tutto il tuo percorso scolastico, non solo agli ultimi mesi. Se una materia non era nel tuo piano di studi, rispondi pensando a come ti trovi quando ti capita di affrontarla.',icon:'📚',
 scale:[{v:0,l:'Per niente'},{v:1,l:'Poco'},{v:2,l:'Abbastanza'},{v:3,l:'Molto'},{v:4,l:'Moltissimo'}],
 items:[
 {n:1,t:'Studio in modo costante durante tutto l\'anno scolastico',a:'Metodo di Studio'},
@@ -308,31 +401,31 @@ items:[
 {n:3,t:'Uso schemi, riassunti o mappe concettuali per studiare',a:'Metodo di Studio'},
 {n:4,t:'So suddividere compiti complessi in passi gestibili con priorità',a:'Metodo di Studio'},
 {n:5,t:'Riesco a concentrarmi a lungo senza distrazioni rilevanti',a:'Metodo di Studio'},
-{n:6,t:'Ho avuto difficoltà significative con il carico di studio',a:'Barriere',r:true},
-{n:7,t:'Ho vissuto periodi prolungati di scarsa motivazione scolastica',a:'Barriere',r:true},
-{n:8,t:'Ho attraversato periodi di ansia o stress scolastico rilevante',a:'Barriere',r:true},
-{n:9,t:'Difficoltà relazionali (compagni, insegnanti) hanno ostacolato il mio percorso',a:'Barriere',r:true},
-{n:10,t:'Ho valutato o vissuto la possibilità di abbandonare o cambiare percorso scolastico',a:'Barriere',r:true},
-{n:11,t:'Ho ottenuto buoni risultati nelle materie scientifiche e matematiche',a:'Rendimento Scolastico'},
-{n:12,t:'Ho ottenuto buoni risultati nelle materie umanistiche e letterarie',a:'Rendimento Scolastico'},
-{n:13,t:'Le lingue straniere sono state un mio punto di forza',a:'Rendimento Scolastico'},
-{n:14,t:'Ho avuto buoni risultati nelle materie tecniche, pratiche o artistiche',a:'Rendimento Scolastico'},
-{n:15,t:'Il mio percorso mi ha fornito una preparazione solida per affrontare l\'università',a:'Rendimento Scolastico'},
-{n:16,t:'Ho partecipato a progetti o attività extracurriculari significative',a:'Esperienze Formative'},
-{n:17,t:'Ho ottenuto certificazioni aggiuntive (linguistiche, informatiche, professionali)',a:'Esperienze Formative'},
-{n:18,t:'Ho svolto esperienze di volontariato o lavoro durante il percorso scolastico',a:'Esperienze Formative'},
-{n:19,t:'Ho partecipato a competizioni, olimpiadi o concorsi scolastici',a:'Esperienze Formative'},
-{n:20,t:'Ho avuto esperienze formative all\'estero (scambi, soggiorni, programmi internazionali)',a:'Esperienze Formative'}],
+{n:6,t:'Ho avuto difficoltà significative con il carico di studio',a:'Barriere'},
+{n:7,t:'Ho vissuto periodi prolungati di scarsa motivazione scolastica',a:'Barriere'},
+{n:8,t:'Ho attraversato periodi di ansia o stress scolastico rilevante',a:'Barriere'},
+{n:9,t:'Difficoltà relazionali (compagni, insegnanti) hanno ostacolato il mio percorso',a:'Barriere'},
+{n:10,t:'Ho valutato o vissuto la possibilità di abbandonare o cambiare percorso scolastico',a:'Barriere'},
+{n:11,t:'Ho ottenuto buoni risultati in matematica e fisica',a:'Rendimento Scolastico'},
+{n:12,t:'Ho ottenuto buoni risultati nelle materie umanistiche (italiano, storia, filosofia)',a:'Rendimento Scolastico'},
+{n:13,t:'Ho ottenuto buoni risultati nelle lingue straniere',a:'Rendimento Scolastico'},
+{n:14,t:'Ho ottenuto buoni risultati in scienze naturali, biologia e chimica',a:'Rendimento Scolastico'},
+{n:15,t:'Ho ottenuto buoni risultati nelle materie tecniche, artistiche o di laboratorio',a:'Rendimento Scolastico'},
+{n:16,t:'Ho ottenuto buoni risultati in diritto, economia o scienze umane',a:'Rendimento Scolastico'},
+{n:17,t:'Ho partecipato a progetti o attività extracurriculari',a:'Esperienze Formative',s:SC_ESP},
+{n:18,t:'Ho ottenuto certificazioni aggiuntive (linguistiche, informatiche, professionali)',a:'Esperienze Formative',s:SC_ESP},
+{n:19,t:'Ho svolto volontariato o lavoretti durante il percorso scolastico',a:'Esperienze Formative',s:SC_ESP},
+{n:20,t:'Ho partecipato a gare, olimpiadi o concorsi scolastici',a:'Esperienze Formative',s:SC_ESP},
+{n:21,t:'Ho avuto esperienze formative all\'estero (scambi, soggiorni, programmi internazionali)',a:'Esperienze Formative',s:SC_ESP}],
 areas:{
 'Metodo di Studio':{d:'Qualità e autonomia del metodo di studio',i:[1,2,3,4,5],m:20},
 'Barriere':{d:'Difficoltà e ostacoli incontrati nel percorso',i:[6,7,8,9,10],m:20,neg:true},
-'Rendimento Scolastico':{d:'Rendimento nelle principali aree disciplinari',i:[11,12,13,14,15],m:20},
-'Esperienze Formative':{d:'Esperienze significative oltre il curriculo standard',i:[16,17,18,19,20],m:20}}},
-
+'Rendimento Scolastico':{d:'Risultati nelle principali aree disciplinari',i:[11,12,13,14,15,16],m:24},
+'Esperienze Formative':{d:'Esperienze significative oltre il curriculo standard',i:[17,18,19,20,21],m:20}}},
 {id:'passioni_personali',title:'Passioni e Interessi Personali',subtitle:'Cosa ti piace davvero fare?',instruction:'Indica quanto ti interessano queste attività del tempo libero. Non pensare se servono per l\'università: vogliamo sapere cosa ti appassiona davvero nella vita.',icon:'❤️',
 scale:[{v:0,l:'Per niente'},{v:1,l:'Poco'},{v:2,l:'Abbastanza'},{v:3,l:'Molto'},{v:4,l:'Moltissimo'}],
 items:[
-{n:1,t:'Navigare in rete, programmare, esplorare nuove tecnologie e app',a:'Digitale e Gaming'},
+{n:1,t:'Programmare, creare siti o app, sperimentare nuove tecnologie',a:'Digitale e Gaming'},
 {n:2,t:'Praticare sport con regolarità o seguire competizioni sportive',a:'Sport e Movimento'},
 {n:3,t:'Ascoltare, suonare o comporre musica',a:'Musica'},
 {n:4,t:'Disegnare, fotografare, fare video editing o arti visive',a:'Arte e Immagini'},
@@ -373,11 +466,9 @@ areas:{
 'Manuale e Costruzione':{d:'Lavori manuali, making, elettronica e artigianato',i:[8,18,28],m:12},
 'Cucina e Cura Pratica':{d:'Cucina, sperimentazione gastronomica e cura della casa',i:[9,19,29],m:12},
 'Performance e Spettacolo':{d:'Spettacolo, social media, contenuti digitali e performance',i:[10,20,30],m:12}}},
-
 {id:'interessi_uni',title:'Interessi Disciplinari Universitari',subtitle:'Quali ambiti di studio ti attraggono?',instruction:'Per ciascuna attività, indica quanto ti attrae come oggetto di studio. Concentrati su cosa ti incuriosisce davvero, non su cosa sai già fare o su quale lavoro vorresti.',icon:'🎓',
 scale:[{v:0,l:'Per niente'},{v:1,l:'Poco'},{v:2,l:'Abbastanza'},{v:3,l:'Molto'},{v:4,l:'Moltissimo'}],
 items:[
-/* --- PASSATA 1: item 1 di ogni area --- */
 {n:1,t:'Progettare strutture, ponti o impianti applicando fisica e matematica a problemi reali',a:'Ingegneria e Tecnologia'},
 {n:2,t:'Progettare algoritmi e scrivere codice per risolvere problemi complessi',a:'Informatica Dati e Digitale'},
 {n:3,t:'Studiare i meccanismi molecolari e cellulari degli organismi viventi',a:'Scienze della Vita e Natura'},
@@ -391,596 +482,319 @@ items:[
 {n:11,t:'Studiare la storia dell\'arte, dei movimenti estetici e del patrimonio culturale',a:'Arte Design e Patrimonio'},
 {n:12,t:'Progettare edifici pensando a funzione, estetica e impatto sull\'ambiente',a:'Architettura e Territorio'},
 {n:13,t:'Studiare la fisiologia e la biomeccanica del movimento umano',a:'Scienze Motorie e Sport'},
-/* --- PASSATA 2: item 2 di ogni area --- */
-{n:14,t:'Studiare come funzionano motori, macchine e sistemi meccanici o elettronici complessi',a:'Ingegneria e Tecnologia'},
-{n:15,t:'Analizzare grandi quantità di dati per trovare pattern e supportare decisioni',a:'Informatica Dati e Digitale'},
-{n:16,t:'Analizzare ecosistemi, biodiversità e processi naturali',a:'Scienze della Vita e Natura'},
-{n:17,t:'Capire come i farmaci agiscono sul corpo umano e come vengono sviluppati',a:'Medico-Sanitaria e Farmacia'},
-{n:18,t:'Studiare strategie aziendali, marketing e gestione delle organizzazioni',a:'Economia e Management'},
-{n:19,t:'Analizzare i sistemi politici, le relazioni internazionali e le organizzazioni globali',a:'Giuridico-Politica e Internazionale'},
-{n:20,t:'Studiare l\'evoluzione delle lingue e la struttura dei sistemi linguistici',a:'Umanistica e Lingue'},
-{n:21,t:'Analizzare i processi comunicativi nelle organizzazioni e nella sfera pubblica',a:'Comunicazione e Media'},
-{n:22,t:'Approfondire le teorie pedagogiche e i metodi didattici',a:'Educazione e Formazione'},
-{n:23,t:'Capire le basi scientifiche del disagio psicologico e degli interventi clinici',a:'Psicologia e Scienze Sociali'},
-{n:24,t:'Progettare oggetti, sistemi visivi o prodotti industriali con metodo e creatività',a:'Arte Design e Patrimonio'},
-{n:25,t:'Studiare come si pianificano città, quartieri e spazi pubblici',a:'Architettura e Territorio'},
-{n:26,t:'Capire come si progettano e gestiscono programmi di allenamento personalizzati',a:'Scienze Motorie e Sport'},
-/* --- PASSATA 3: item 3 di ogni area --- */
-{n:27,t:'Lavorare su progetti edilizi: dal disegno tecnico alla costruzione e al collaudo',a:'Ingegneria e Tecnologia'},
-{n:28,t:'Studiare come funzionano reti, sistemi operativi e sicurezza informatica',a:'Informatica Dati e Digitale'},
-{n:29,t:'Fare ricerca in laboratorio su chimica, fisica o biologia sperimentale',a:'Scienze della Vita e Natura'},
-{n:30,t:'Studiare le tecniche di diagnosi clinica e le basi dell\'intervento terapeutico',a:'Medico-Sanitaria e Farmacia'},
-{n:31,t:'Capire i meccanismi della finanza, della contabilità e del controllo di gestione',a:'Economia e Management'},
-{n:32,t:'Capire i meccanismi della cooperazione internazionale allo sviluppo e della pace',a:'Giuridico-Politica e Internazionale'},
-{n:33,t:'Approfondire la storia delle civiltà, delle idee e dei movimenti culturali',a:'Umanistica e Lingue'},
-{n:34,t:'Capire come funziona il giornalismo e la produzione di contenuti editoriali',a:'Comunicazione e Media'},
-{n:35,t:'Capire come progettare percorsi formativi per bambini, adolescenti o adulti',a:'Educazione e Formazione'},
-{n:36,t:'Analizzare i meccanismi delle disuguaglianze sociali e dei fenomeni collettivi',a:'Psicologia e Scienze Sociali'},
-{n:37,t:'Studiare i linguaggi dello spettacolo: teatro, cinema, musica come forme culturali',a:'Arte Design e Patrimonio'},
-{n:38,t:'Capire il rapporto tra paesaggio, territorio e trasformazioni urbane nel tempo',a:'Architettura e Territorio'},
-{n:39,t:'Approfondire la nutrizione sportiva e i principi della medicina dello sport',a:'Scienze Motorie e Sport'},
-/* --- PASSATA 4: item 4 di ogni area --- */
-{n:40,t:'Studiare sistemi di trasporto, reti infrastrutturali e logistica territoriale',a:'Ingegneria e Tecnologia'},
-{n:41,t:'Costruire modelli statistici e matematici per interpretare fenomeni reali',a:'Informatica Dati e Digitale'},
-{n:42,t:'Studiare come produrre, trasformare e rendere sicuri gli alimenti',a:'Scienze della Vita e Natura'},
-{n:43,t:'Approfondire le professioni sanitarie: riabilitazione, prevenzione, cura',a:'Medico-Sanitaria e Farmacia'},
-{n:44,t:'Studiare il turismo come sistema economico e culturale da progettare e gestire',a:'Economia e Management'},
-{n:45,t:'Studiare il diritto applicato: contratti, diritti civili e normative di settore',a:'Giuridico-Politica e Internazionale'},
-{n:46,t:'Lavorare sulla traduzione e sulla mediazione tra lingue e culture diverse',a:'Umanistica e Lingue'},
-{n:47,t:'Studiare il linguaggio pubblicitario, le relazioni pubbliche e la comunicazione d\'impresa',a:'Comunicazione e Media'},
-{n:48,t:'Studiare i contesti educativi non formali: comunità, sport, lavoro, terzo settore',a:'Educazione e Formazione'},
-{n:49,t:'Analizzare le dinamiche di gruppo, i comportamenti sociali e le reti di relazione',a:'Psicologia e Scienze Sociali'},
-{n:50,t:'Lavorare sulla conservazione, il restauro e la valorizzazione dei beni culturali',a:'Arte Design e Patrimonio'},
-{n:51,t:'Approfondire i metodi di rappresentazione grafica e modellazione architettonica',a:'Architettura e Territorio'},
-{n:52,t:'Studiare le basi scientifiche della prestazione atletica e del recupero fisico',a:'Scienze Motorie e Sport'},
-/* --- PASSATA 5: item 5 di ogni area --- */
-{n:53,t:'Progettare circuiti, robot o sistemi ingegneristici avanzati',a:'Ingegneria e Tecnologia'},
-{n:54,t:'Esplorare le basi teoriche dell\'intelligenza artificiale e del machine learning',a:'Informatica Dati e Digitale'},
-{n:55,t:'Capire i cambiamenti geologici, climatici e ambientali del pianeta',a:'Scienze della Vita e Natura'},
-{n:56,t:'Lavorare su protocolli di sicurezza, igiene e salute pubblica',a:'Medico-Sanitaria e Farmacia'},
-{n:57,t:'Studiare come le politiche economiche e fiscali influenzano imprese e cittadini',a:'Economia e Management'},
-{n:58,t:'Approfondire come le politiche pubbliche vengono costruite, attuate e valutate',a:'Giuridico-Politica e Internazionale'},
-{n:59,t:'Riflettere su questioni etiche, logiche e sul senso dell\'esistenza umana',a:'Umanistica e Lingue'},
-{n:60,t:'Studiare le teorie della comunicazione e i suoi effetti sui comportamenti sociali',a:'Comunicazione e Media'},
-{n:61,t:'Analizzare le politiche scolastiche e i sistemi educativi in prospettiva comparata',a:'Educazione e Formazione'},
-{n:62,t:'Approfondire il servizio sociale come disciplina: metodi, etica e politiche di welfare',a:'Psicologia e Scienze Sociali'},
-{n:63,t:'Esplorare la moda, l\'illustrazione e le arti visive come sistemi espressivi e produttivi',a:'Arte Design e Patrimonio'},
-{n:64,t:'Studiare come la geografia umana e fisica modella i territori e le comunità',a:'Architettura e Territorio'},
-{n:65,t:'Analizzare lo sport come fenomeno sociale, educativo e organizzativo',a:'Scienze Motorie e Sport'}],
+{n:14,t:'Dimostrare teoremi e studiare la matematica come linguaggio astratto',a:'Matematica e Fisica'},
+{n:15,t:'Studiare come funzionano motori, macchine e sistemi meccanici o elettronici complessi',a:'Ingegneria e Tecnologia'},
+{n:16,t:'Analizzare grandi quantità di dati per trovare pattern e supportare decisioni',a:'Informatica Dati e Digitale'},
+{n:17,t:'Analizzare ecosistemi, biodiversità e processi naturali',a:'Scienze della Vita e Natura'},
+{n:18,t:'Capire come i farmaci agiscono sul corpo umano e come vengono sviluppati',a:'Medico-Sanitaria e Farmacia'},
+{n:19,t:'Studiare strategie aziendali, marketing e gestione delle organizzazioni',a:'Economia e Management'},
+{n:20,t:'Analizzare i sistemi politici, le relazioni internazionali e le organizzazioni globali',a:'Giuridico-Politica e Internazionale'},
+{n:21,t:'Studiare l\'evoluzione delle lingue e la struttura dei sistemi linguistici',a:'Umanistica e Lingue'},
+{n:22,t:'Analizzare i processi comunicativi nelle organizzazioni e nella sfera pubblica',a:'Comunicazione e Media'},
+{n:23,t:'Approfondire le teorie pedagogiche e i metodi didattici',a:'Educazione e Formazione'},
+{n:24,t:'Capire le basi scientifiche del disagio psicologico e degli interventi clinici',a:'Psicologia e Scienze Sociali'},
+{n:25,t:'Progettare oggetti, sistemi visivi o prodotti industriali con metodo e creatività',a:'Arte Design e Patrimonio'},
+{n:26,t:'Studiare come si pianificano città, quartieri e spazi pubblici',a:'Architettura e Territorio'},
+{n:27,t:'Capire come si progettano e gestiscono programmi di allenamento personalizzati',a:'Scienze Motorie e Sport'},
+{n:28,t:'Capire le leggi fisiche che governano la materia, l\'energia e l\'universo',a:'Matematica e Fisica'},
+{n:29,t:'Lavorare su progetti edilizi: dal disegno tecnico alla costruzione e al collaudo',a:'Ingegneria e Tecnologia'},
+{n:30,t:'Studiare come funzionano reti, sistemi operativi e sicurezza informatica',a:'Informatica Dati e Digitale'},
+{n:31,t:'Fare ricerca in laboratorio di chimica o di biologia sperimentale',a:'Scienze della Vita e Natura'},
+{n:32,t:'Studiare le tecniche di diagnosi clinica e le basi dell\'intervento terapeutico',a:'Medico-Sanitaria e Farmacia'},
+{n:33,t:'Capire i meccanismi della finanza, della contabilità e del controllo di gestione',a:'Economia e Management'},
+{n:34,t:'Capire i meccanismi della cooperazione internazionale allo sviluppo e della pace',a:'Giuridico-Politica e Internazionale'},
+{n:35,t:'Approfondire la storia delle civiltà, delle idee e dei movimenti culturali',a:'Umanistica e Lingue'},
+{n:36,t:'Capire come funziona il giornalismo e la produzione di contenuti editoriali',a:'Comunicazione e Media'},
+{n:37,t:'Capire come progettare percorsi formativi per bambini, adolescenti o adulti',a:'Educazione e Formazione'},
+{n:38,t:'Analizzare i meccanismi delle disuguaglianze sociali e dei fenomeni collettivi',a:'Psicologia e Scienze Sociali'},
+{n:39,t:'Studiare i linguaggi dello spettacolo: teatro, cinema, musica come forme culturali',a:'Arte Design e Patrimonio'},
+{n:40,t:'Capire il rapporto tra paesaggio, territorio e trasformazioni urbane nel tempo',a:'Architettura e Territorio'},
+{n:41,t:'Approfondire la nutrizione sportiva e i principi della medicina dello sport',a:'Scienze Motorie e Sport'},
+{n:42,t:'Usare equazioni e modelli matematici per descrivere i fenomeni fisici',a:'Matematica e Fisica'},
+{n:43,t:'Studiare sistemi di trasporto, reti infrastrutturali e logistica territoriale',a:'Ingegneria e Tecnologia'},
+{n:44,t:'Costruire modelli statistici e matematici per interpretare fenomeni reali',a:'Informatica Dati e Digitale'},
+{n:45,t:'Studiare come produrre, trasformare e rendere sicuri gli alimenti',a:'Scienze della Vita e Natura'},
+{n:46,t:'Approfondire le professioni sanitarie: riabilitazione, prevenzione, cura',a:'Medico-Sanitaria e Farmacia'},
+{n:47,t:'Studiare il turismo come sistema economico e culturale da progettare e gestire',a:'Economia e Management'},
+{n:48,t:'Studiare il diritto applicato: contratti, diritti civili e normative di settore',a:'Giuridico-Politica e Internazionale'},
+{n:49,t:'Lavorare sulla traduzione e sulla mediazione tra lingue e culture diverse',a:'Umanistica e Lingue'},
+{n:50,t:'Studiare il linguaggio pubblicitario, le relazioni pubbliche e la comunicazione d\'impresa',a:'Comunicazione e Media'},
+{n:51,t:'Studiare i contesti educativi non formali: comunità, sport, lavoro, terzo settore',a:'Educazione e Formazione'},
+{n:52,t:'Analizzare le dinamiche di gruppo, i comportamenti sociali e le reti di relazione',a:'Psicologia e Scienze Sociali'},
+{n:53,t:'Lavorare sulla conservazione, il restauro e la valorizzazione dei beni culturali',a:'Arte Design e Patrimonio'},
+{n:54,t:'Approfondire i metodi di rappresentazione grafica e modellazione architettonica',a:'Architettura e Territorio'},
+{n:55,t:'Studiare le basi scientifiche della prestazione atletica e del recupero fisico',a:'Scienze Motorie e Sport'},
+{n:56,t:'Fare esperimenti di fisica e misurare i risultati con precisione',a:'Matematica e Fisica'},
+{n:57,t:'Progettare circuiti, robot o sistemi ingegneristici avanzati',a:'Ingegneria e Tecnologia'},
+{n:58,t:'Esplorare le basi teoriche dell\'intelligenza artificiale e del machine learning',a:'Informatica Dati e Digitale'},
+{n:59,t:'Capire i cambiamenti geologici, climatici e ambientali del pianeta',a:'Scienze della Vita e Natura'},
+{n:60,t:'Lavorare su protocolli di sicurezza, igiene e salute pubblica',a:'Medico-Sanitaria e Farmacia'},
+{n:61,t:'Studiare come le politiche economiche e fiscali influenzano imprese e cittadini',a:'Economia e Management'},
+{n:62,t:'Approfondire come le politiche pubbliche vengono costruite, attuate e valutate',a:'Giuridico-Politica e Internazionale'},
+{n:63,t:'Riflettere su questioni etiche, logiche e sul senso dell\'esistenza umana',a:'Umanistica e Lingue'},
+{n:64,t:'Studiare le teorie della comunicazione e i suoi effetti sui comportamenti sociali',a:'Comunicazione e Media'},
+{n:65,t:'Analizzare le politiche scolastiche e i sistemi educativi in prospettiva comparata',a:'Educazione e Formazione'},
+{n:66,t:'Approfondire il servizio sociale come disciplina: metodi, etica e politiche di welfare',a:'Psicologia e Scienze Sociali'},
+{n:67,t:'Esplorare la moda, l\'illustrazione e le arti visive come sistemi espressivi e produttivi',a:'Arte Design e Patrimonio'},
+{n:68,t:'Studiare come la geografia umana e fisica modella i territori e le comunità',a:'Architettura e Territorio'},
+{n:69,t:'Analizzare lo sport come fenomeno sociale, educativo e organizzativo',a:'Scienze Motorie e Sport'},
+{n:70,t:'Affrontare problemi astratti anche quando non hanno un\'applicazione immediata',a:'Matematica e Fisica'}],
 areas:{
-'Ingegneria e Tecnologia':{d:'L-07 L-08 L-09 L-23 — Ingegneria civile, industriale, informatica, edilizia',i:[1,14,27,40,53],m:20},
-'Informatica Dati e Digitale':{d:'L-31 L-41 — Informatica, Statistica, Data Science, AI',i:[2,15,28,41,54],m:20},
-'Scienze della Vita e Natura':{d:'L-02 L-13 L-25 L-26 L-27 L-30 L-32 L-35 — Biologia, Chimica, Agraria, Ambiente',i:[3,16,29,42,55],m:20},
-'Medico-Sanitaria e Farmacia':{d:'L-29 L/SNT — Farmacia, Medicina, Professioni sanitarie',i:[4,17,30,43,56],m:20},
-'Economia e Management':{d:'L-15 L-16 L-18 L-33 — Economia, Management, Turismo',i:[5,18,31,44,57],m:20},
-'Giuridico-Politica e Internazionale':{d:'L-14 L-36 L-37 — Giurisprudenza, Scienze Politiche, Cooperazione',i:[6,19,32,45,58],m:20},
-'Umanistica e Lingue':{d:'L-05 L-10 L-11 L-12 L-42 — Lettere, Filosofia, Lingue, Storia',i:[7,20,33,46,59],m:20},
-'Comunicazione e Media':{d:'L-20 — Scienze della Comunicazione, Giornalismo, Media digitali',i:[8,21,34,47,60],m:20},
-'Educazione e Formazione':{d:'L-19 — Scienze dell\'Educazione, Pedagogia, Formazione',i:[9,22,35,48,61],m:20},
-'Psicologia e Scienze Sociali':{d:'L-24 L-39 L-40 — Psicologia, Servizio Sociale, Sociologia',i:[10,23,36,49,62],m:20},
-'Arte Design e Patrimonio':{d:'L-01 L-03 L-04 L-43 — Beni Culturali, Design, DAMS, Arti visive',i:[11,24,37,50,63],m:20},
-'Architettura e Territorio':{d:'L-17 L-21 — Architettura, Urbanistica, Pianificazione territoriale',i:[12,25,38,51,64],m:20},
-'Scienze Motorie e Sport':{d:'L-22 — Scienze delle Attività Motorie e Sportive',i:[13,26,39,52,65],m:20}}}
+'Ingegneria e Tecnologia':{d:'L-7, L-8, L-9, L-23, L-28, L-P01, L-P03 — Ingegneria civile, industriale, dell\'informazione, edilizia, navigazione',i:[1,15,29,43,57],m:20},
+'Informatica Dati e Digitale':{d:'L-31, L-41, L-8 — Informatica, Statistica, Ingegneria dell\'informazione',i:[2,16,30,44,58],m:20},
+'Matematica e Fisica':{d:'L-30, L-35, L-Sc.Mat. — Fisica, Matematica, Scienze dei materiali',i:[14,28,42,56,70],m:20},
+'Scienze della Vita e Natura':{d:'L-2, L-13, L-25, L-26, L-27, L-32, L-34, L-38, L-P02 — Biologia, Chimica, Agraria, Ambiente, Geologia',i:[3,17,31,45,59],m:20},
+'Medico-Sanitaria e Farmacia':{d:'L/SNT1-4, L-29, LM-13, LM-41, LM-42, LM-46 — Professioni sanitarie, Farmacia, Medicina, Veterinaria, Odontoiatria',i:[4,18,32,46,60],m:20},
+'Economia e Management':{d:'L-15, L-16, L-18, L-33, L/GASTR — Economia, Management, Turismo, Gastronomia',i:[5,19,33,47,61],m:20},
+'Giuridico-Politica e Internazionale':{d:'L-14, L-36, L-37, L/DS, LMG/01 — Giurisprudenza, Scienze politiche, Cooperazione',i:[6,20,34,48,62],m:20},
+'Umanistica e Lingue':{d:'L-5, L-10, L-11, L-12, L-42 — Filosofia, Lettere, Lingue, Storia',i:[7,21,35,49,63],m:20},
+'Comunicazione e Media':{d:'L-20 — Scienze della comunicazione',i:[8,22,36,50,64],m:20},
+'Educazione e Formazione':{d:'L-19, LM-85 bis — Scienze dell\'educazione, Formazione primaria',i:[9,23,37,51,65],m:20},
+'Psicologia e Scienze Sociali':{d:'L-24, L-39, L-40 — Psicologia, Servizio sociale, Sociologia',i:[10,24,38,52,66],m:20},
+'Arte Design e Patrimonio':{d:'L-1, L-3, L-4, L-43, LMR/02 — Beni culturali, Arti e spettacolo, Design, Restauro',i:[11,25,39,53,67],m:20},
+'Architettura e Territorio':{d:'L-17, L-21, L-23, L-6, LM-4 c.u. — Architettura, Pianificazione, Edilizia, Geografia',i:[12,26,40,54,68],m:20},
+'Scienze Motorie e Sport':{d:'L-22 — Scienze delle attività motorie e sportive',i:[13,27,41,55,69],m:20}}}
 ];
 
-/* ===== UNIVERSITY DATABASE (interno - non mostrato in UI) ===== */
-const atenei=[
-{nome:'Università degli Studi di Milano',tipo:'Statale',prov:'Milano',aree:['Scienze della Vita e Natura','Medico-Sanitaria e Farmacia','Umanistica e Lingue','Economia e Management','Psicologia e Scienze Sociali','Comunicazione e Media','Educazione e Formazione'],sito:'https://www.unimi.it'},
-{nome:'Politecnico di Milano',tipo:'Statale',prov:'Milano',aree:['Ingegneria e Tecnologia','Informatica Dati e Digitale','Architettura e Territorio','Arte Design e Patrimonio'],sito:'https://www.polimi.it'},
-{nome:'Università di Milano-Bicocca',tipo:'Statale',prov:'Milano',aree:['Scienze della Vita e Natura','Medico-Sanitaria e Farmacia','Economia e Management','Psicologia e Scienze Sociali','Comunicazione e Media','Informatica Dati e Digitale'],sito:'https://www.unimib.it'},
-{nome:'Università Cattolica del Sacro Cuore',tipo:'Privata',prov:'Milano',aree:['Economia e Management','Umanistica e Lingue','Psicologia e Scienze Sociali','Medico-Sanitaria e Farmacia','Comunicazione e Media','Educazione e Formazione'],sito:'https://www.unicatt.it'},
-{nome:'Università Bocconi',tipo:'Privata',prov:'Milano',aree:['Economia e Management','Giuridico-Politica e Internazionale'],sito:'https://www.unibocconi.it'},
-{nome:'IULM',tipo:'Privata',prov:'Milano',aree:['Comunicazione e Media','Umanistica e Lingue','Arte Design e Patrimonio'],sito:'https://www.iulm.it'},
-{nome:'Humanitas University',tipo:'Privata',prov:'Milano',aree:['Medico-Sanitaria e Farmacia'],sito:'https://www.hunimed.eu'},
-{nome:'Università Vita-Salute San Raffaele',tipo:'Privata',prov:'Milano',aree:['Medico-Sanitaria e Farmacia','Psicologia e Scienze Sociali','Umanistica e Lingue'],sito:'https://www.unisr.it'},
-{nome:'Università degli Studi di Pavia',tipo:'Statale',prov:'Pavia',aree:['Ingegneria e Tecnologia','Scienze della Vita e Natura','Medico-Sanitaria e Farmacia','Economia e Management','Umanistica e Lingue','Giuridico-Politica e Internazionale','Psicologia e Scienze Sociali'],sito:'https://www.unipv.it'},
-{nome:'Università degli Studi di Bergamo',tipo:'Statale',prov:'Bergamo',aree:['Economia e Management','Umanistica e Lingue','Ingegneria e Tecnologia','Comunicazione e Media','Educazione e Formazione'],sito:'https://www.unibg.it'},
-{nome:'Università degli Studi di Brescia',tipo:'Statale',prov:'Brescia',aree:['Ingegneria e Tecnologia','Medico-Sanitaria e Farmacia','Economia e Management','Giuridico-Politica e Internazionale'],sito:'https://www.unibs.it'},
-{nome:"Università dell'Insubria",tipo:'Statale',prov:'Varese-Como',aree:['Scienze della Vita e Natura','Medico-Sanitaria e Farmacia','Economia e Management','Umanistica e Lingue','Giuridico-Politica e Internazionale'],sito:'https://www.uninsubria.it'},
-{nome:'eCampus',tipo:'Telematica',prov:'Online',aree:['Ingegneria e Tecnologia','Economia e Management','Umanistica e Lingue','Psicologia e Scienze Sociali','Comunicazione e Media','Educazione e Formazione'],sito:'https://www.uniecampus.it'},
-{nome:'Università Pegaso',tipo:'Telematica',prov:'Online',aree:['Economia e Management','Umanistica e Lingue','Psicologia e Scienze Sociali','Scienze Motorie e Sport','Educazione e Formazione'],sito:'https://www.unipegaso.it'},
-{nome:'NABA Milano',tipo:'Privata',prov:'Milano',aree:['Arte Design e Patrimonio'],sito:'https://www.naba.it'},
-{nome:'IED Milano',tipo:'Privata',prov:'Milano',aree:['Arte Design e Patrimonio','Comunicazione e Media'],sito:'https://www.ied.it'}
-];
-
+/* ===== AREE E CLASSI DI LAUREA =====
+   Fonte: MUR, D.M. 1126 del 31/12/2025, allegato 1 (classi dei DD.MM. 1648 e 1649 del 19/12/2023). Verifica: 22/12/2026.
+   cl = lauree triennali; cu = lauree magistrali a ciclo unico (5 o 6 anni, si accede con il diploma). */
+const CLASSI_AL='dicembre 2026';
 const areaInfo={
-'Ingegneria e Tecnologia':{desc:'Ingegneria civile, industriale, meccanica, elettronica ed edilizia. Richiede solide basi in matematica e fisica.',corsi:['Ingegneria Civile','Ingegneria Meccanica','Ingegneria Elettronica','Ingegneria Edile','Ingegneria dei Trasporti'],sbocchi:['Ingegnere progettista','Direttore tecnico','Ingegnere strutturista','Tecnico impiantistico','Project manager'],test:'TOLC-I',carico:'Alto',stile:'Teorico-pratico'},
-'Informatica Dati e Digitale':{desc:'Informatica, data science, statistica e intelligenza artificiale. Per chi ama il ragionamento formale e i sistemi digitali.',corsi:['Informatica','Data Science','Statistica','Cybersecurity','Intelligenza Artificiale'],sbocchi:['Sviluppatore software','Data scientist','Analista dati','Esperto cybersecurity','Ricercatore AI'],test:'TOLC-I',carico:'Alto',stile:'Logico-analitico'},
-'Scienze della Vita e Natura':{desc:'Biologia, chimica, agraria, scienze ambientali e fisiche. Per chi ama capire come funziona il mondo naturale.',corsi:['Biologia','Chimica','Scienze Agrarie','Scienze Ambientali','Biotecnologie','Fisica','Matematica'],sbocchi:['Biologo','Chimico','Agronomo','Tecnico ambientale','Ricercatore scientifico'],test:'TOLC-S o TOLC-AV',carico:'Alto',stile:'Sperimentale-analitico'},
-'Medico-Sanitaria e Farmacia':{desc:'Farmacia, professioni sanitarie e riabilitazione. Richiede motivazione forte, metodo rigoroso e orientamento alla cura.',corsi:['Farmacia','Infermieristica','Fisioterapia','Ostetricia','Tecniche di Laboratorio','Logopedia'],sbocchi:['Farmacista','Infermiere','Fisioterapista','Tecnico sanitario','Logopedista'],test:'TOLC-MED o test locale',carico:'Molto alto',stile:'Teorico-clinico'},
-'Economia e Management':{desc:'Economia, management, amministrazione e turismo. Per chi vuole capire e guidare sistemi organizzativi e mercati.',corsi:['Economia Aziendale','Management','Economia e Commercio','Scienze del Turismo','Amministrazione Pubblica'],sbocchi:['Manager','Consulente aziendale','Economista','Responsabile HR','Operatore turistico'],test:'TOLC-E',carico:'Medio-alto',stile:'Analitico-gestionale'},
-'Giuridico-Politica e Internazionale':{desc:'Giurisprudenza, scienze politiche, relazioni internazionali e cooperazione. Per chi vuole capire le istituzioni e le dinamiche di potere.',corsi:['Giurisprudenza','Scienze Politiche','Relazioni Internazionali','Scienze dei Servizi Giuridici','Cooperazione Internazionale'],sbocchi:['Avvocato','Diplomatico','Funzionario pubblico','Consulente legale','Operatore ONG'],test:'Raramente richiesto',carico:'Medio-alto',stile:'Teorico-argomentativo'},
-'Umanistica e Lingue':{desc:'Lettere, filosofia, lingue, storia e mediazione linguistica. Per chi ama il testo, il pensiero critico e le culture del mondo.',corsi:['Lettere','Filosofia','Lingue e Culture Moderne','Mediazione Linguistica','Storia'],sbocchi:['Insegnante','Traduttore','Interprete','Giornalista','Curatore culturale'],test:'Raramente richiesto',carico:'Medio',stile:'Riflessivo-ermeneutico'},
-'Comunicazione e Media':{desc:'Scienze della comunicazione, giornalismo e media digitali. Per chi vuole capire e produrre informazione e contenuti nel mondo contemporaneo.',corsi:['Scienze della Comunicazione','Giornalismo','Media Digitali','Relazioni Pubbliche','Comunicazione Istituzionale'],sbocchi:['Giornalista','Comunicatore','Social media manager','Addetto stampa','Content strategist'],test:'Raramente richiesto',carico:'Medio',stile:'Teorico-creativo'},
-'Educazione e Formazione':{desc:'Scienze dell\'educazione e della formazione. Per chi vuole lavorare sui processi di apprendimento e sviluppo umano.',corsi:["Scienze dell'Educazione",'Educazione Professionale','Scienze della Formazione Primaria','Pedagogia'],sbocchi:['Educatore professionale','Formatore aziendale','Coordinatore pedagogico','Insegnante','Animatore sociale'],test:'Raramente richiesto',carico:'Medio',stile:'Riflessivo-relazionale'},
-'Psicologia e Scienze Sociali':{desc:'Psicologia, sociologia e servizio sociale. Per chi vuole studiare la mente, il comportamento e le dinamiche sociali con metodo scientifico.',corsi:['Psicologia','Scienze Cognitive','Sociologia','Servizio Sociale','Neuroscienze'],sbocchi:['Psicologo','Assistente sociale','Sociologo','Ricercatore','HR specialist'],test:'TOLC-PSI o test locale',carico:'Medio-alto',stile:'Scientifico-relazionale'},
-'Arte Design e Patrimonio':{desc:'Beni culturali, design, DAMS, arti visive e moda. Per chi ha sensibilità estetica e vuole lavorare con la cultura e la creatività.',corsi:['Design del Prodotto','DAMS','Beni Culturali','Graphic Design','Moda e Costume','Diagnostica per i Beni Culturali'],sbocchi:['Designer','Curatore museale','Regista','Grafico','Restauratore','Art director'],test:'Portfolio o test attitudinale',carico:'Medio',stile:'Creativo-progettuale'},
-'Architettura e Territorio':{desc:'Architettura, urbanistica e pianificazione territoriale. Per chi pensa per spazi, ha visione progettuale e interesse per il costruito.',corsi:['Architettura','Urbanistica','Ingegneria Edile-Architettura','Pianificazione Territoriale'],sbocchi:['Architetto','Urbanista','Paesaggista','Interior designer','Pianificatore territoriale'],test:'TOLC-ARC',carico:'Alto',stile:'Progettuale-visivo'},
-'Scienze Motorie e Sport':{desc:'Scienze delle attività motorie e sportive (L-22). Per chi vuole studiare il corpo, il movimento e lo sport come oggetto scientifico.',corsi:['Scienze Motorie','Scienze dello Sport','Management Sportivo','Sport e Salute'],sbocchi:['Preparatore atletico','Educatore motorio','Tecnico sportivo','Manager sportivo','Ricercatore in scienze motorie'],test:'Test motorio + TOLC',carico:'Medio',stile:'Scientifico-pratico'}
+'Ingegneria e Tecnologia':{desc:'Progettare e far funzionare strutture, macchine, impianti e sistemi elettronici. Richiede solide basi di matematica e fisica.',
+ cl:[['L-7','Ingegneria civile e ambientale'],['L-8','Ingegneria dell\'informazione'],['L-9','Ingegneria industriale'],['L-23','Scienze e tecniche dell\'edilizia'],['L-28','Scienze e tecnologie della navigazione'],['L-P01','Professioni tecniche per l\'edilizia e il territorio'],['L-P03','Professioni tecniche industriali e dell\'informazione']],
+ acc:'spesso TOLC-I; alcuni politecnici usano un test proprio.',sb:'tecnico di progettazione, di produzione o di cantiere.',oltre:'per la professione di ingegnere servono la laurea magistrale e l\'esame di Stato.'},
+'Informatica Dati e Digitale':{desc:'Informatica, statistica, analisi dei dati e intelligenza artificiale. Per chi ama il ragionamento formale e i sistemi digitali.',
+ cl:[['L-31','Scienze e tecnologie informatiche'],['L-41','Statistica'],['L-8','Ingegneria dell\'informazione']],
+ acc:'spesso TOLC-I o TOLC-S.',sb:'sviluppatore, sistemista, analista di dati.',oltre:'ricerca, intelligenza artificiale e analisi avanzata richiedono di solito la laurea magistrale.'},
+'Matematica e Fisica':{desc:'Capire le leggi generali con dimostrazioni, modelli ed esperimenti. Per chi ama i problemi astratti anche senza un\'applicazione immediata.',
+ cl:[['L-30','Scienze e tecnologie fisiche'],['L-35','Scienze matematiche'],['L-Sc.Mat.','Scienze dei materiali']],
+ acc:'spesso TOLC-S o TOLC-I.',sb:'tecnico di laboratorio, analista, impieghi in ambito finanziario e informatico.',oltre:'ricerca e insegnamento richiedono la laurea magistrale e i percorsi successivi previsti.'},
+'Scienze della Vita e Natura':{desc:'Biologia, chimica, agraria, alimenti, geologia e ambiente. Per chi ama capire come funziona il mondo naturale.',
+ cl:[['L-2','Biotecnologie'],['L-13','Scienze biologiche'],['L-25','Scienze e tecnologie agrarie e forestali'],['L-26','Scienze e tecnologie alimentari'],['L-27','Scienze e tecnologie chimiche'],['L-32','Scienze e tecnologie per l\'ambiente e la natura'],['L-34','Scienze geologiche'],['L-38','Scienze zootecniche e tecnologie delle produzioni animali'],['L-P02','Professioni tecniche agrarie, alimentari e forestali']],
+ acc:'spesso TOLC-B, TOLC-S o TOLC-AV.',sb:'tecnico di laboratorio, controllo qualità, tecnico ambientale o agroalimentare.',oltre:'per le professioni di biologo, chimico, agronomo e geologo serve la laurea magistrale con l\'abilitazione.'},
+'Medico-Sanitaria e Farmacia':{desc:'Cura, riabilitazione, prevenzione, farmaco. Richiede motivazione forte, metodo rigoroso e orientamento alla persona.',
+ cl:[['L/SNT1','Professioni sanitarie, infermieristiche e professione sanitaria ostetrica'],['L/SNT2','Professioni sanitarie della riabilitazione'],['L/SNT3','Professioni sanitarie tecniche'],['L/SNT4','Professioni sanitarie della prevenzione'],['L-29','Scienze e tecnologie farmaceutiche']],
+ cu:[['LM-41','Medicina e chirurgia'],['LM-46','Odontoiatria e protesi dentaria'],['LM-42','Medicina veterinaria'],['LM-13','Farmacia e farmacia industriale']],
+ acc:'professioni sanitarie: numero programmato nazionale con prova a settembre. Medicina, Odontoiatria e Veterinaria in italiano: semestre aperto, poi graduatoria nazionale sugli esami. Farmacia: spesso TOLC-F.',sb:'infermiere, ostetrica/o, fisioterapista, logopedista, tecnico sanitario (la laurea triennale abilita alla professione).',oltre:'medico, odontoiatra, veterinario e farmacista si formano con le lauree a ciclo unico.'},
+'Economia e Management':{desc:'Capire e guidare imprese, mercati, turismo e organizzazioni. Unisce strumenti quantitativi e gestione delle persone.',
+ cl:[['L-18','Scienze dell\'economia e della gestione aziendale'],['L-33','Scienze economiche'],['L-16','Scienze dell\'amministrazione e dell\'organizzazione'],['L-15','Scienze del turismo'],['L/GASTR','Scienze, culture e politiche della gastronomia']],
+ acc:'spesso TOLC-E.',sb:'amministrazione, commerciale, marketing, risorse umane, turismo.',oltre:'per la professione di dottore commercialista servono la laurea magistrale, il tirocinio e l\'esame di Stato.'},
+'Giuridico-Politica e Internazionale':{desc:'Norme, istituzioni, relazioni internazionali e cooperazione. Per chi vuole capire come si prendono le decisioni pubbliche.',
+ cl:[['L-14','Scienze dei servizi giuridici'],['L-36','Scienze politiche e delle relazioni internazionali'],['L-37','Scienze sociali per la cooperazione, lo sviluppo e la pace'],['L/DS','Scienze della difesa e della sicurezza (percorsi militari)']],
+ cu:[['LMG/01','Giurisprudenza']],
+ acc:'spesso accesso libero con verifica delle conoscenze (per esempio TOLC-SPS o TOLC-SU).',sb:'uffici pubblici e privati, consulenza del lavoro (con tirocinio ed esame di Stato), cooperazione.',oltre:'avvocato, magistrato e notaio richiedono Giurisprudenza a ciclo unico, più tirocinio ed esame o concorso.'},
+'Umanistica e Lingue':{desc:'Lettere, filosofia, lingue, storia e mediazione linguistica. Per chi ama i testi, il pensiero critico e le culture del mondo.',
+ cl:[['L-5','Filosofia'],['L-10','Lettere'],['L-11','Lingue e culture moderne'],['L-12','Mediazione linguistica'],['L-42','Storia']],
+ acc:'spesso accesso libero con verifica delle conoscenze (per esempio TOLC-SU).',sb:'editoria, redazione, mediazione linguistica, servizi culturali.',oltre:'per insegnare nella scuola secondaria servono la laurea magistrale e il percorso di abilitazione.'},
+'Comunicazione e Media':{desc:'Come si costruiscono informazione e contenuti, e che effetti hanno sulle persone e sulle organizzazioni.',
+ cl:[['L-20','Scienze della comunicazione']],
+ acc:'varia molto tra gli atenei; spesso TOLC-SU.',sb:'comunicazione d\'impresa, ufficio stampa, contenuti digitali, pubblicità.',oltre:'per la professione di giornalista serve l\'iscrizione all\'Ordine, con un percorso proprio.'},
+'Educazione e Formazione':{desc:'Come le persone apprendono e crescono, dall\'infanzia all\'età adulta, dentro e fuori la scuola.',
+ cl:[['L-19','Scienze dell\'educazione e della formazione']],
+ cu:[['LM-85 bis','Scienze della formazione primaria']],
+ acc:'L-19 varia tra gli atenei. Formazione primaria: numero programmato nazionale con prova a settembre.',sb:'educatore socio-pedagogico, educatore nei nidi (con L-19 a indirizzo specifico), formatore.',oltre:'maestro di infanzia e primaria: ciclo unico LM-85 bis. Pedagogista: laurea magistrale. L\'educatore professionale socio-sanitario si forma nella classe L/SNT2.'},
+'Psicologia e Scienze Sociali':{desc:'Mente, comportamento, gruppi e società studiati con metodo scientifico, fino agli interventi sociali.',
+ cl:[['L-24','Scienze e tecniche psicologiche'],['L-39','Servizio sociale'],['L-40','Sociologia']],
+ acc:'Psicologia: spesso numero programmato, con TOLC-PSI o test dell\'ateneo. Servizio sociale e Sociologia: spesso TOLC-SPS o TOLC-SU.',sb:'assistente sociale (con esame di Stato), ricerca sociale, risorse umane.',oltre:'per la professione di psicologo serve la laurea magistrale LM-51.'},
+'Arte Design e Patrimonio':{desc:'Beni culturali, spettacolo, design, moda, conservazione. Per chi ha sensibilità estetica e vuole lavorare con cultura e progetto.',
+ cl:[['L-1','Beni culturali'],['L-3','Discipline delle arti figurative, della musica, dello spettacolo e della moda'],['L-4','Disegno industriale'],['L-43','Diagnostica per la conservazione dei beni culturali']],
+ cu:[['LMR/02','Conservazione e restauro dei beni culturali']],
+ acc:'Design e Restauro: di solito prova di ammissione dell\'ateneo. Gli altri variano.',sb:'designer, organizzazione di eventi e spettacoli, servizi museali.',oltre:'il restauratore si forma con il ciclo unico LMR/02. Accademie di Belle Arti e Conservatori (AFAM) rilasciano titoli propri, fuori dalle classi di laurea.'},
+'Architettura e Territorio':{desc:'Edifici, città, paesaggio e territorio. Per chi pensa per spazi e ha visione progettuale.',
+ cl:[['L-17','Scienze dell\'architettura'],['L-21','Scienze della pianificazione territoriale, urbanistica, paesaggistica e ambientale'],['L-23','Scienze e tecniche dell\'edilizia'],['L-6','Geografia']],
+ cu:[['LM-4 c.u.','Architettura e ingegneria edile-architettura']],
+ acc:'corsi per la formazione di architetto: numero programmato nazionale, con prova e data fissate da ogni ateneo.',sb:'collaboratore in studi di progettazione, tecnico per la pianificazione e il territorio.',oltre:'per la professione di architetto servono la laurea magistrale (o il ciclo unico) e l\'esame di Stato.'},
+'Scienze Motorie e Sport':{desc:'Corpo, movimento, allenamento e sport come oggetto scientifico, educativo e organizzativo.',
+ cl:[['L-22','Scienze delle attività motorie e sportive']],
+ acc:'spesso numero programmato, con test o graduatoria dell\'ateneo.',sb:'chinesiologo di base, preparazione atletica, gestione di attività sportive.',oltre:'per insegnare educazione motoria servono la laurea magistrale e l\'abilitazione o il concorso previsti.'}
 };
 
-/* ===== APP STATE ===== */
-let userName='',userAge='',userDate='',enabledQ=[],answers={},curQ=-1,sndOn=true,startTime=null,charts=[];
-const $=id=>document.getElementById(id),app=$('app');
+/* ===== COLLEGAMENTI PER IL RANKING (calcolo v2) =====
+   pas = domande di Passioni; ren = domande di Storia Formativa sul rendimento; cog = aree degli Orientamenti Cognitivi; app = stile di apprendimento.
+   Locus e Coping non entrano nel ranking: descrivono la tenuta della persona, non un'area di studio. */
+const PESI={int:.55,pas:.15,ren:.10,cog:.10,app:.10};
+const PESI_NOME={int:'interessi',pas:'passioni',ren:'rendimento',cog:'orientamenti cognitivi',app:'stile di apprendimento'};
+const LINK={
+'Ingegneria e Tecnologia':{pas:[8,18,28],ren:[11,15],cog:['Logico Matematica','Visuo Spaziale'],app:'Pragmatico'},
+'Informatica Dati e Digitale':{pas:[1,21],ren:[11],cog:['Logico Matematica'],app:'Teorico'},
+'Matematica e Fisica':{pas:[],ren:[11],cog:['Logico Matematica'],app:'Teorico'},
+'Scienze della Vita e Natura':{pas:[7,17,27],ren:[14],cog:['Naturalista','Logico Matematica'],app:'Attivo'},
+'Medico-Sanitaria e Farmacia':{pas:[6,7],ren:[14],cog:['Naturalista','Inter-personale'],app:'Pragmatico'},
+'Economia e Management':{pas:[15,16],ren:[11,16],cog:['Logico Matematica','Inter-personale'],app:'Pragmatico'},
+'Giuridico-Politica e Internazionale':{pas:[15,25,26],ren:[12,16],cog:['Linguistica','Filosofico Esistenziale'],app:'Riflessivo'},
+'Umanistica e Lingue':{pas:[5,14,25],ren:[12,13],cog:['Linguistica','Filosofico Esistenziale'],app:'Riflessivo'},
+'Comunicazione e Media':{pas:[10,15,20],ren:[12,13],cog:['Linguistica','Inter-personale'],app:'Attivo'},
+'Educazione e Formazione':{pas:[6,16,26],ren:[12,16],cog:['Inter-personale','Intra-personale'],app:'Riflessivo'},
+'Psicologia e Scienze Sociali':{pas:[5,6,26],ren:[14,16],cog:['Inter-personale','Intra-personale'],app:'Teorico'},
+'Arte Design e Patrimonio':{pas:[4,14,24],ren:[12,15],cog:['Visuo Spaziale'],app:'Attivo'},
+'Architettura e Territorio':{pas:[4,14,18],ren:[11,15],cog:['Visuo Spaziale','Logico Matematica'],app:'Pragmatico'},
+'Scienze Motorie e Sport':{pas:[2,12,22],ren:[14],cog:['Motorio Cinestetica'],app:'Pragmatico'}
+};
 
-/* Audio */
-const AC=new(window.AudioContext||window.webkitAudioContext)();
-function bip(f,d,t,g){if(!sndOn)return;try{AC.resume().then(()=>{const o=AC.createOscillator(),gn=AC.createGain();o.connect(gn);gn.connect(AC.destination);o.type=t||'sine';o.frequency.value=f;gn.gain.value=g||.08;o.start();gn.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.stop(AC.currentTime+d)})}catch(e){}}
-function sClick(){bip(880,.06,'sine',.06);bip(1320,.04,'sine',.04)}
-function sNav(){bip(523,.08);bip(659,.08);setTimeout(()=>bip(784,.12),60)}
-function sDone(){bip(523,.15);setTimeout(()=>bip(659,.15),100);setTimeout(()=>bip(784,.15),200);setTimeout(()=>bip(1047,.25),300)}
-function sCeleb(){[523,659,784,1047,1319].forEach((f,i)=>setTimeout(()=>bip(f,.2,'sine',.1),i*120))}
-function tglSnd(){sndOn=!sndOn;$('sndT').textContent=sndOn?'\ud83d\udd0a':'\ud83d\udd07'}
+const APP_VERSION='UNI-2026.12';const SCORING_VERSION=2;const FILE_FORMAT=3;
+let S={screen:'welcome',cQ:null,ans:{},ui:{nome:'',eta:'',data:''},snd:true,meta:null};
+const TOT=Q.reduce((s,q)=>s+q.items.length,0);
+const BLK=['Blocco 1 · Strategie Comportamentali ed Emotive','Blocco 2 · Profilo Cognitivo e Competenze','Blocco 3 · Storia, Passioni e Interessi'];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nAns=q=>q.items.filter(it=>S.ans[q.id+'_'+it.n]!==undefined).length;
+const nTot=()=>Q.reduce((s,q)=>s+nAns(q),0);
+const dIt=()=>{const d=S.ui.data?new Date(S.ui.data+'T12:00:00'):new Date();return isNaN(d)?'':d.toLocaleDateString('it-IT');};
+let aC=null;
+function iA(){try{if(!aC)aC=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}
+function pT(f,d,t='sine',v=.06){if(!S.snd||!aC)return;try{const o=aC.createOscillator(),g=aC.createGain();o.type=t;o.frequency.setValueAtTime(f,aC.currentTime);g.gain.setValueAtTime(v,aC.currentTime);g.gain.exponentialRampToValueAtTime(.001,aC.currentTime+d);o.connect(g);g.connect(aC.destination);o.start();o.stop(aC.currentTime+d);}catch(e){}}
+function pSel(){pT(600,.07,'sine',.04);setTimeout(()=>pT(800,.05,'sine',.03),50);}
+function pNav(){pT(440,.1,'triangle',.04);setTimeout(()=>pT(550,.08,'triangle',.03),60);}
+function pCom(){pT(523,.1,'sine',.04);setTimeout(()=>pT(659,.1,'sine',.04),90);setTimeout(()=>pT(784,.17,'sine',.05),180);}
+function pSta(){pT(392,.08,'triangle',.03);setTimeout(()=>pT(523,.08,'triangle',.03),70);setTimeout(()=>pT(659,.12,'triangle',.04),140);}
 
-/* Toast */
-function toast(msg,dur){const t=$('toast-el');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),dur||2500)}
+const ap=document.getElementById('app');
+function R(){switch(S.screen){case'welcome':rW();break;case'hub':rH();break;case'questionnaire':rQ();break;case'report':rR();break;}uP();uSH();updateBadge();}
+function uP(){const pct=Math.round(nTot()/TOT*100);document.getElementById('pbi').style.width=pct+'%';document.getElementById('pbi-pct').textContent=pct>3?pct+'%':'';}
+function uSH(){const h=document.getElementById('sticky-header'),sn=document.getElementById('sticky-nav');if(S.screen==='questionnaire'&&S.cQ!==null){const q=Q[S.cQ];h.style.display='block';document.getElementById('hT').textContent=q.icon+' '+q.title;document.getElementById('hS').textContent=q.subtitle;document.getElementById('hI').textContent=q.instruction;sn.style.display='flex';sn.innerHTML=`<span style="font-family:'JetBrains Mono',monospace;font-size:.78em;color:var(--text-mut);">${nAns(q)}/${q.items.length}</span><button class="btn btn-p btn-sm" onclick="bH()">← Torna al menu</button>`;}else{h.style.display='none';sn.style.display='none';}}
 
-/* Encouragement */
-const encMsgs=['Ottimo inizio! \ud83d\udcaa','Stai andando alla grande! \u2b50','Continua così! \ud83d\ude80','Quasi fatto! \ud83c\udfaf','Grande lavoro! \ud83c\udf1f','Forza, ci sei! \ud83d\udd25'];
-let lastEncAt=0;
-function maybeEnc(pct){if(pct-lastEncAt>=15){lastEncAt=pct;toast(encMsgs[Math.min(Math.floor(pct/18),encMsgs.length-1)])}}
+/* ===== SCHERMATE ===== */
+function rW(){const td=new Date().toISOString().split('T')[0];ap.innerHTML=`<div class="ws"><span class="ci">🎓</span><h1>Orientamento <span>Universitario</span></h1><p>Uno strumento per esplorare attitudini, interessi e modo di imparare, e capire quali aree di studio ti somigliano di più. ${Q.length} sezioni · ${TOT} domande · circa un'ora. Puoi fermarti e riprendere quando vuoi.</p><div class="uf"><label>Nome e Cognome</label><input type="text" id="iN" value="${esc(S.ui.nome)}" placeholder="Il tuo nome..."><label>Età</label><input type="number" id="iE" value="${esc(S.ui.eta)}" placeholder="La tua età..." min="14" max="99"><label>Data</label><input type="date" id="iD" value="${esc(S.ui.data||td)}"></div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;"><button class="btn btn-p" onclick="sJ()">🚀 Inizia il percorso</button><button class="btn btn-s btn-sm" onclick="tI()">📥 Importa sessione</button></div></div>`;}
+function sJ(){iA();if(document.getElementById('rstBannerHost')&&!confirm('Su questo dispositivo c\'è un questionario in corso. Se prosegui verrà cancellato.\n\nVuoi iniziare comunque un nuovo questionario?'))return;if(document.getElementById('rstBannerHost'))Storage.remove(KEY_SESSION);S.ui.nome=document.getElementById('iN').value.trim();S.ui.eta=document.getElementById('iE').value;S.ui.data=document.getElementById('iD').value;S.screen='hub';pSta();R();}
 
-/* Save/Load */
-function saveState(){try{const d={version:1,timestamp:new Date().toISOString(),userInfo:{nome:userName,eta:userAge,data:userDate},enabledQ,answers,curQ};const b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='orientamento_uni_'+(userName||'utente')+'_'+new Date().toISOString().slice(0,10)+'.json';a.click();toast('Salvato! \u2713')}catch(e){alert('Errore: '+e.message)}}
-function loadState(){$('impI').click()}
-function hImp(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(d.userInfo){userName=d.userInfo.nome||'';userAge=d.userInfo.eta||'';userDate=d.userInfo.data||'';}else{userName=d.userName||'';}enabledQ=d.enabledQ||[];answers=d.answers||{};curQ=d.curQ||-1;toast('Dati caricati! \u2713');showHub()}catch(er){alert('File non valido')}};r.readAsText(f)}
+function rH(){const ta=nTot(),ac=ta===TOT;let c='';
+Q.forEach((q,i)=>{if(i%3===0)c+=`${i?'</div>':''}<div class="blk-label">${BLK[i/3]}</div><div class="qs">`;const t=q.items.length,a=nAns(q),d=a===t;
+c+=`<div class="qsc ${d?'done':''}" onclick="oQ(${i})"><span class="qb ${d?'ok':'no'}">${d?'✓':Math.round(a/t*100)+'%'}</span><span class="qi">${q.icon}</span><div class="qn">${q.title}</div><div class="qd">${t} domande · ${a}/${t}</div></div>`;});c+='</div>';
+ap.innerHTML=`<div class="qsec"><div style="text-align:center;margin-bottom:24px;"><h2 style="font-family:'Playfair Display',serif;font-size:1.6em;margin-bottom:5px;">Il tuo percorso di scoperta</h2><p style="color:var(--text-sec);">${S.ui.nome?'Ciao <strong>'+esc(S.ui.nome)+'</strong>! ':''}Completa le sezioni nell'ordine che preferisci. <span style="font-family:'JetBrains Mono',monospace;color:var(--accent);font-weight:700;">${ta}/${TOT}</span></p></div><div class="tb"><button class="btn btn-s btn-sm" onclick="eS()">💾 Esporta</button><button class="btn btn-s btn-sm" onclick="tI()">📥 Importa</button>${ac?'<button class="btn btn-g btn-sm" onclick="sR()">📊 Genera Report</button>':''}${ta>0&&!ac?'<button class="btn btn-s btn-sm" onclick="sR()">📊 Report parziale</button>':''}<button class="btn btn-s btn-sm" onclick="nP()">🆕 Nuova persona</button></div>${c}</div>`;}
 
-let ansCnt=0;
-function autoSaveCheck(){ansCnt++;if(ansCnt%15===0)toast('Progressi registrati \u2713',1800)}
+function oQ(i){S.cQ=i;S.screen='questionnaire';pNav();R();window.scrollTo({top:0,behavior:'smooth'});}
+function rQ(){const q=Q[S.cQ],its=q.items,aN=nAns(q),last=S.cQ===Q.length-1;
+let h=`<div class="qsec"><div class="rc" style="padding:20px 22px;"><div style="font-family:'Playfair Display',serif;font-size:1.2em;color:var(--accent);font-weight:700;">${q.icon} ${q.title}</div><div class="intro">${q.instruction}</div></div>`;
+its.forEach(it=>{const k=q.id+'_'+it.n,v=S.ans[k];
+h+=`<div class="qc ${v!==undefined?'ans':''}" id="c-${k}"><div class="qnum">DOMANDA ${it.n} di ${its.length}</div><div class="qt">${it.t}</div><div class="ls">${(it.s||q.scale).map(s=>`<div class="lo ${v===s.v?'sel':''}" data-lv="${s.v}" onclick="sA('${k}',${s.v},this)"><span class="li">${['○','◔','◐','◕','●'][s.v]}</span><span class="lv">${s.v}</span><span class="ll">${s.l}</span></div>`).join('')}</div></div>`;});
+h+=`<div class="nb"><button class="btn btn-s btn-sm" onclick="bH()">← Menu</button><div class="nc" id="anc">${aN}/${its.length} risposte</div><button class="btn btn-sm ${aN===its.length?'btn-g':'btn-p'}" id="dnb" onclick="${last?'bH()':`oQ(${S.cQ+1})`}">${last?'✓ Fine':'Avanti →'}</button></div></div>`;
+ap.innerHTML=h;}
 
-/* ===== BUILD SECTION SEQUENCE ===== */
-function buildSeq(){
-  enabledQ=Q.map((_,i)=>i); // tutte le 9 sezioni sempre attive
-}
+const ENC=['Ottimo inizio! 💪','Stai andando alla grande! ⭐','Continua così! 🚀','Oltre la metà! 🎯','Grande lavoro! 🌟','Ci sei quasi! 🔥'];
+let encMsg='';
+function sA(k,v,el){const p0=Math.floor(nTot()/TOT*100/15);S.ans[k]=v;pSel();const c=document.getElementById('c-'+k);c.classList.add('ans');c.querySelectorAll('.lo').forEach(o=>o.classList.remove('sel'));el.classList.add('sel');el.style.transform='scale(1.03)';setTimeout(()=>el.style.transform='',150);uP();
+const p1=Math.floor(nTot()/TOT*100/15);if(p1>p0&&p1>=1)encMsg=ENC[Math.min(p1-1,ENC.length-1)];
+const q=Q[S.cQ],aN=nAns(q);document.getElementById('anc').textContent=aN+'/'+q.items.length+' risposte';if(aN===q.items.length){const db=document.getElementById('dnb');db.classList.remove('btn-p');db.classList.add('btn-g');pCom();}uSH();autoSave();}
+function bH(){S.screen='hub';S.cQ=null;pNav();R();window.scrollTo({top:0,behavior:'smooth'});}
+function nP(){if(nTot()>0&&!confirm('Iniziare con una nuova persona?\n\nLe risposte di '+(S.ui.nome||'questa sessione')+' verranno cancellate da questo dispositivo. Se ti servono, esportale prima.'))return;clearTimeout(saveTimer);saveTimer=null;Storage.remove(KEY_SESSION);S.ans={};S.ui={nome:'',eta:'',data:''};S.meta=null;S.cQ=null;S.screen='welcome';dirty=false;encMsg='';R();window.scrollTo({top:0});}
 
-/* ===== SCORING ===== */
-function calcScores(qi){
-  const q=Q[qi],ans=answers[q.id]||{},res={};
-  for(const[aName,aData]of Object.entries(q.areas)){
-    let sum=0,cnt=0;
-    aData.i.forEach(n=>{if(ans[n]!==undefined){sum+=ans[n];cnt++}});
-    const pct=aData.m>0?Math.round(sum/aData.m*100):0;
-    res[aName]={sum,max:aData.m,pct,neg:!!aData.neg,desc:aData.d,cnt};
-  }
-  return res;
-}
-function calcAllScores(){const all={};enabledQ.forEach(qi=>{all[Q[qi].id]=calcScores(qi)});return all}
+/* ===== CALCOLO =====
+   La percentuale di un'area si calcola sulle risposte date: a compilazione completa coincide con punteggio/massimo.
+   Un'area senza risposte vale null e non viene interpretata. */
+function cS(){const r={};Q.forEach(q=>{r[q.id]={title:q.title,icon:q.icon,areas:{}};for(const[n,ad] of Object.entries(q.areas)){let s=0,a=0;const inv=ad.inv||[];ad.i.forEach(i=>{const v=S.ans[q.id+'_'+i];if(v!==undefined){s+=inv.includes(i)?4-v:v;a++;}});r[q.id].areas[n]={score:s,max:a*4,pct:a?Math.round(s/(a*4)*100):null,answered:a,total:ad.i.length,desc:ad.d,neg:!!ad.neg};}});return r;}
+function cM(r){const avg=l=>{const x=l.filter(v=>v!==undefined&&v!==null);return x.length?x.reduce((a,b)=>a+b,0)/x.length:null;};const it=(id,ns)=>avg(ns.map(n=>S.ans[id+'_'+n]).map(v=>v===undefined?null:v*25));const ar=(id,n)=>{const d=r[id].areas[n];return d.answered?d.score/d.max*100:null;};
+const out=[];for(const area of Object.keys(areaInfo)){const k=LINK[area];const p={int:ar('interessi_uni',area),pas:it('passioni_personali',k.pas),ren:it('storia',k.ren),cog:avg(k.cog.map(n=>ar('cognitivi',n))),app:ar('apprendimento',k.app)};if(p.int===null)continue;let s=0,w=0;for(const c in PESI)if(p[c]!==null){s+=p[c]*PESI[c];w+=PESI[c];}out.push({area,raw:s/w,pct:Math.round(s/w),parts:p});}
+return out.sort((a,b)=>b.raw-a.raw);}
+const pTxt=p=>Object.keys(PESI).filter(c=>p[c]!==null).map(c=>PESI_NOME[c]+' '+Math.round(p[c])+'%').join(', ');
+const ordA=(sec)=>Object.entries(sec.areas).filter(([,d])=>d.pct!==null).sort((a,b)=>b[1].pct-a[1].pct);
 
-/* ===== DISCIPLINARY MATCHING ===== */
-function calcMatch(){
-  const sc=calcAllScores();
-  const areas=Object.keys(areaInfo);
-  const ranking=[];
-
-  // mapping passioni_personali → area disciplinare
-  const passioniMap={
-    'Ingegneria e Tecnologia':'Manuale e Costruzione',
-    'Informatica Dati e Digitale':'Digitale e Gaming',
-    'Scienze della Vita e Natura':'Natura e Animali',
-    'Medico-Sanitaria e Farmacia':'Sociale e Aiuto',
-    'Economia e Management':'Lettura e Scrittura',
-    'Giuridico-Politica e Internazionale':'Sociale e Aiuto',
-    'Umanistica e Lingue':'Lettura e Scrittura',
-    'Comunicazione e Media':'Performance e Spettacolo',
-    'Educazione e Formazione':'Sociale e Aiuto',
-    'Psicologia e Scienze Sociali':'Sociale e Aiuto',
-    'Arte Design e Patrimonio':'Arte e Immagini',
-    'Architettura e Territorio':'Arte e Immagini',
-    'Scienze Motorie e Sport':'Sport e Movimento'
-  };
-
-  // mapping cognitivi → area disciplinare
-  const cogMap={
-    'Ingegneria e Tecnologia':'Logico-Matematica',
-    'Informatica Dati e Digitale':'Logico-Matematica',
-    'Scienze della Vita e Natura':'Naturalistica',
-    'Medico-Sanitaria e Farmacia':'Naturalistica',
-    'Economia e Management':'Logico-Matematica',
-    'Giuridico-Politica e Internazionale':'Interpersonale',
-    'Umanistica e Lingue':'Linguistica',
-    'Comunicazione e Media':'Linguistica',
-    'Educazione e Formazione':'Interpersonale',
-    'Psicologia e Scienze Sociali':'Intrapersonale',
-    'Arte Design e Patrimonio':'Visuo-Spaziale',
-    'Architettura e Territorio':'Visuo-Spaziale',
-    'Scienze Motorie e Sport':'Cinestetica'
-  };
-
-  // mapping apprendimento → area disciplinare
-  const appMap={
-    'Ingegneria e Tecnologia':'Pragmatico',
-    'Informatica Dati e Digitale':'Teorico',
-    'Scienze della Vita e Natura':'Attivo',
-    'Medico-Sanitaria e Farmacia':'Pragmatico',
-    'Economia e Management':'Pragmatico',
-    'Giuridico-Politica e Internazionale':'Riflessivo',
-    'Umanistica e Lingue':'Riflessivo',
-    'Comunicazione e Media':'Attivo',
-    'Educazione e Formazione':'Riflessivo',
-    'Psicologia e Scienze Sociali':'Teorico',
-    'Arte Design e Patrimonio':'Attivo',
-    'Architettura e Territorio':'Pragmatico',
-    'Scienze Motorie e Sport':'Pragmatico'
-  };
-
-  areas.forEach(area=>{
-    let total=0;
-    // interessi disciplinari: peso 50%
-    const intSc=sc.interessi_uni;
-    if(intSc&&intSc[area])total+=(intSc[area].pct/100)*.50;
-    // passioni personali: peso 15%
-    const ppSc=sc.passioni_personali;
-    if(ppSc&&passioniMap[area]){const pk=passioniMap[area];if(ppSc[pk])total+=(ppSc[pk].pct/100)*.15;}
-    // cognitivi: peso 10%
-    const cogSc=sc.cognitivi;
-    if(cogSc&&cogMap[area]){const ck=cogMap[area];if(cogSc[ck])total+=(cogSc[ck].pct/100)*.10;}
-    // apprendimento: peso 10%
-    const appSc=sc.apprendimento;
-    if(appSc&&appMap[area]){const ak=appMap[area];if(appSc[ak])total+=(appSc[ak].pct/100)*.10;}
-    // rendimento scolastico: peso 10%
-    const stSc=sc.storia;
-    if(stSc&&stSc['Rendimento Scolastico'])total+=(stSc['Rendimento Scolastico'].pct/100)*.10;
-    // locus+coping: peso 5%
-    let psy=50;
-    if(sc.locus)psy=sc.locus['Interno']?.pct||50;
-    if(sc.coping)psy=(psy+(sc.coping['Attivo']?.pct||50))/2;
-    total+=(psy/100)*.05;
-    ranking.push({area,pct:Math.round(total*100)});
-  });
-  ranking.sort((a,b)=>b.pct-a.pct);
-  return ranking;
-}
-
-/* ===== UI: WELCOME ===== */
-function showWelcome(){
-  curQ=-1;$('sticky-header').style.display='none';$('sticky-footer').style.display='none';$('progress-container').style.display='none';
-  const sn=$('stickyNav');if(sn)sn.style.display='none';
-  const today=new Date().toISOString().split('T')[0];
-  app.innerHTML='<div class="ws"><span class="ci">\ud83c\udf93</span><h1>Orientamento <span>Universitario</span></h1><p>Uno strumento per esplorare attitudini, interessi e stile di apprendimento e trovare il percorso accademico più adatto a te. 9 sezioni · ~260 domande · 60–75 minuti.</p><div class="uf"><label>Nome</label><input id="uName" placeholder="Nome" value="'+userName+'"><label>Cognome</label><input id="uCogn" placeholder="Cognome" value=""><label>Età</label><input id="uAge" type="number" placeholder="Es. 18" min="14" max="35" value="'+userAge+'"><label>Data</label><input id="uDate" type="date" value="'+(userDate||today)+'"></div><button class="btn btn-p" onclick="goStart()">Inizia &#8594;</button><div style="margin-top:14px;display:flex;gap:8px;justify-content:center"><button class="btn btn-s btn-sm" onclick="loadState()">&#128194; Carica salvataggio</button></div></div>';
-}
-
-function goStart(){
-  const n=$('uName')?.value||'',c=$('uCogn')?.value||'';
-  userName=(n+(c?' '+c:'')).trim()||userName;
-  userAge=$('uAge')?.value||userAge;
-  userDate=$('uDate')?.value||userDate;
-  sClick();
-  if(!startTime)startTime=Date.now();
-  buildSeq();showHub();
-}
-
-/* ===== HUB ===== */
-const blkLabels=['Blocco 1 · Strategie Comportamentali ed Emotive','Blocco 2 · Profilo Cognitivo e Competenze','Blocco 3 · Interessi, Passioni e Storia'];
-
-function showHub(){
-  curQ=-1;$('sticky-header').style.display='none';$('sticky-footer').style.display='none';$('progress-container').style.display='none';
-  const sn=$('stickyNav');if(sn)sn.style.display='none';
-  const totalItems=enabledQ.reduce((s,i)=>s+Q[i].items.length,0);
-  let doneItems=0,doneSections=0;
-  enabledQ.forEach(qi=>{const q=Q[qi],a=answers[q.id]||{};const n=q.items.filter(it=>a[it.n]!==undefined).length;doneItems+=n;if(n===q.items.length)doneSections++});
-  const pct=totalItems?Math.round(doneItems/totalItems*100):0;
-  const allDone=doneSections===enabledQ.length&&enabledQ.length>0;
-  let h='<div class="ws" style="padding:16px 0"><h1 style="font-size:1.5em">\ud83c\udf93 Ciao, <span>'+(userName||'utente')+'</span></h1>';
-  h+='<p style="margin-bottom:12px">9 sezioni · '+totalItems+' domande</p>';
-  h+='<div style="max-width:400px;margin:0 auto 16px"><div style="display:flex;justify-content:space-between;font-size:.78em;margin-bottom:4px"><span style="font-weight:700">Completamento</span><span style="font-family:\'JetBrains Mono\';color:var(--accent);font-weight:700">'+pct+'%</span></div><div style="height:10px;background:var(--bg-input);border-radius:5px;overflow:hidden"><div style="height:100%;width:'+pct+'%;border-radius:5px;background:linear-gradient(90deg,var(--accent),var(--cyan),var(--green));transition:width .8s"></div></div></div>';
-  // 3x3 grid con etichette di blocco
-  h+='<div style="max-width:660px;margin:0 auto">';
-  enabledQ.forEach((qi,idx)=>{
-    if(idx%3===0){
-      if(idx>0)h+='</div>';
-      h+='<div class="blk-label">'+blkLabels[Math.floor(idx/3)]+'</div><div class="hub-grid">';
-    }
-    const q=Q[qi],a=answers[q.id]||{};
-    const n=q.items.filter(it=>a[it.n]!==undefined).length;
-    const done=n===q.items.length;
-    h+='<div class="qsc '+(done?'done':'')+'" onclick="openQ('+idx+')"><span class="qi">'+q.icon+'</span><div class="qn">'+q.title+'</div><div class="qd">'+q.items.length+' domande · '+n+'/'+q.items.length+'</div><div class="qb '+(done?'ok':'no')+'">'+(done?'\u2713':(idx+1))+'</div></div>';
-  });
-  h+='</div></div>';
-  h+='<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px">';
-  h+='<button class="btn '+(doneItems>0?'btn-g':'btn-p')+'" onclick="showReport()">\ud83d\udcca '+(allDone?'Vedi Report':'Report parziale')+'</button>';
-  h+='<button class="btn btn-s btn-sm" onclick="saveState()">\ud83d\udcbe Salva JSON</button>';
-  h+='<button class="btn btn-s btn-sm" onclick="loadState()">\ud83d\udcc2 Carica</button>';
-  h+='<button class="btn btn-s btn-sm" onclick="showWelcome()">\u21a9 Ricomincia</button>';
-  if(allDone)h+='<button class="btn btn-s btn-sm" onclick="showOpReport()">\ud83d\udc68\u200d\ud83c\udfeb Operatore</button>';
-  h+='</div></div>';
-  app.innerHTML=h;
-}
-
-/* ===== QUESTIONNAIRE RENDER ===== */
-function openQ(seqIdx){
-  curQ=seqIdx;
-  const qi=enabledQ[seqIdx],q=Q[qi],a=answers[q.id]||{};
-  if(!answers[q.id])answers[q.id]={};
-  const done=q.items.filter(it=>a[it.n]!==undefined).length;
-  const allDone=done===q.items.length;
-  // sticky header
-  $('sticky-header').style.display='';
-  $('progress-container').style.display='';
-  $('sticky-footer').style.display='none';
-  $('hT').textContent=q.icon+' '+q.title;
-  $('hS').textContent=q.subtitle;
-  $('hI').textContent=q.instruction;
-  // sticky nav in header: solo titolo compatto + contatore, zero pulsanti duplicati
-  const sn=$('stickyNav');
-  sn.style.display='flex';
-  sn.innerHTML='<span style="font-size:.78em;color:var(--text-sec);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%">'+q.icon+' '+q.title+'</span>'
-    +'<span class="nc" id="snc">'+done+'/'+q.items.length+'</span>';
-  // render domande
-  let h='<div class="qsec" style="padding-top:90px">';
-  // blocco introduttivo in pagina
-  h+='<div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:22px 24px;margin-bottom:18px;box-shadow:var(--shadow-sm)">'
-    +'<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">'
-    +'<span style="font-size:2em">'+q.icon+'</span>'
-    +'<div><div style="font-family:\'Playfair Display\',serif;font-size:1.2em;color:var(--accent);font-weight:700">'+q.title+'</div>'
-    +'<div style="font-size:.85em;color:var(--text-sec);margin-top:2px">'+q.subtitle+'</div></div></div>'
-    +'<div style="font-size:.88em;color:var(--text-sec);background:var(--accent-bg);border-left:3px solid var(--accent);padding:10px 14px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;line-height:1.6">'+q.instruction+'</div>'
-    +'</div>';
-  q.items.forEach((it,idx)=>{
-    const ans=a[it.n];const isAns=ans!==undefined;
-    h+='<div class="qc '+(isAns?'ans':'')+'" id="qc'+it.n+'" style="animation-delay:'+Math.min(idx*30,300)+'ms">'
-      +'<div class="qnum">'+(it.r?'↻ ':'')+'DOMANDA '+it.n+' di '+q.items.length+'</div>'
-      +'<div class="qt">'+it.t+'</div>'
-      +'<div class="ls">';
-    q.scale.forEach(s=>{h+='<div class="lo '+(ans===s.v?'sel':'')+'" onclick="pick(\''+q.id+'\','+it.n+','+s.v+',this)"><span class="lv">'+s.v+'</span><span class="ll">'+s.l+'</span></div>'});
-    h+='</div></div>';
-  });
-  // bottom bar: unico punto di navigazione
-  const hasNext=seqIdx<enabledQ.length-1;
-  const nextLbl=hasNext?(allDone?'Avanti →':'Avanti →'):'✓ Fine';
-  const nextAct=hasNext?'openQ('+(seqIdx+1)+')':'goHub()';
-  const nextCls=allDone?'btn-g':'btn-p';
-  h+='<div class="nb">'
-    +'<button class="btn btn-s btn-sm" onclick="goHub()">← Menu</button>'
-    +'<div class="nc" id="bnc">'+done+'/'+q.items.length+' risposte</div>'
-    +'<button class="btn btn-sm '+nextCls+'" id="bnb" onclick="'+nextAct+'">'+nextLbl+'</button>'
-    +'</div></div>';
-  app.innerHTML=h;
-  updateGlobalBar();
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function pick(qid,n,v,el){
-  sClick();answers[qid][n]=v;
-  const card=el.closest('.qc');card.querySelectorAll('.lo').forEach(o=>o.classList.remove('sel'));
-  el.classList.add('sel');card.classList.add('ans');
-  autoSaveCheck();updateFooter(Q[enabledQ[curQ]]);
-  const totalAns=enabledQ.reduce((s,i)=>{const a=answers[Q[i].id]||{};return s+Object.keys(a).length},0);
-  const totalItems=enabledQ.reduce((s,i)=>s+Q[i].items.length,0);
-  maybeEnc(Math.round(totalAns/totalItems*100));
-  const q=Q[enabledQ[curQ]],a=answers[q.id]||{};
-  if(q.items.every(it=>a[it.n]!==undefined)){sDone();toast('Sezione completata! \u2728',2000)}
-}
-
-function updateGlobalBar(){
-  const totalItems=enabledQ.reduce((s,i)=>s+Q[i].items.length,0);
-  let doneItems=0;enabledQ.forEach(qi=>{const aa=answers[Q[qi].id]||{};doneItems+=Q[qi].items.filter(it=>aa[it.n]!==undefined).length});
-  const gPct=totalItems?Math.round(doneItems/totalItems*100):0;
-  const pb=$('pbi');if(pb){pb.style.width=gPct+'%';const pp=$('pbi-pct');if(pp)pp.textContent=gPct+'%';}
-}
-
-function updateFooter(q){
-  const a=answers[q.id]||{};
-  const done=q.items.filter(it=>a[it.n]!==undefined).length;
-  const allDone=done===q.items.length;
-  // header: solo contatore
-  const snc=$('snc');
-  if(snc)snc.textContent=done+'/'+q.items.length;
-  // bottom bar: contatore + pulsante avanti/fine
-  const bnc=$('bnc'),bnb=$('bnb');
-  if(bnc)bnc.textContent=done+'/'+q.items.length+' risposte';
-  if(bnb){
-    const hasNext=curQ<enabledQ.length-1;
-    bnb.textContent=hasNext?'Avanti →':'✓ Fine';
-    bnb.className='btn btn-sm '+(allDone?'btn-g':'btn-p');
-    bnb.onclick=hasNext?()=>openQ(curQ+1):goHub;
-  }
-  updateGlobalBar();
-}
-
-function goHub(){sNav();lastEncAt=0;showHub()}
-
-/* ===== GLOBAL NARRATIVE ===== */
-function genNarrGlobal(sc,ranking){
-  const nm=userName||'amico/a';
-  let t='Ciao '+nm+',\n\nquesto report è stato costruito a partire dalle tue risposte. Non è un verdetto, ma una mappa — leggila con curiosità, come se stessi guardando per la prima volta il territorio che hai già dentro di te.\n\n';
-  // Aree di interesse
-  const top=ranking.slice(0,3);
-  t+='<strong>Il tuo orientamento disciplinare.</strong> ';
-  t+='Le aree che emergono con più forza sono <strong>'+top[0].area+'</strong> ('+top[0].pct+'%)';
-  if(top[1])t+=', <strong>'+top[1].area+'</strong> ('+top[1].pct+'%)';
-  if(top[2]&&top[2].pct>30)t+=' e <strong>'+top[2].area+'</strong> ('+top[2].pct+'%)';
-  t+='. ';
-  if(top[0].pct>70)t+='Un interesse molto netto: ottimo punto di partenza. ';
-  else if(top[0].pct>50)t+='Interessi chiari e praticabili. ';
-  else t+='Interessi distribuiti: esplora più percorsi prima di decidere. ';
-  // Coping e locus
-  const cop=sc.coping,loc=sc.locus;
-  if(cop||loc){t+='\n\n<strong>Come affronti le sfide.</strong> ';
-    if(cop){const att=cop['Attivo']?.pct||0,ev=cop['Evitante']?.pct||0;
-      if(att>60&&ev<35)t+='Stile di coping prevalentemente attivo ('+att+'%): affronti le difficoltà di petto. ';
-      else if(ev>50)t+='Componente evitante significativa ('+ev+'%): da presidiare nel percorso universitario, dove le scadenze si accumulano. ';
-      else t+='Stile di coping equilibrato. ';}
-    if(loc){const in_=loc['Interno']?.pct||0,ex=loc['Esterno']?.pct||0;
-      if(in_>ex+15)t+='Locus interno solido ('+in_+'%): credi nel tuo impegno come leva principale. ';
-      else if(ex>in_+15)t+='Tendenza all\'attribuzione esterna ('+ex+'%): il percorso universitario chiederà di attivare maggiore senso di agentività. ';
-      else t+='Equilibrio tra locus interno ('+in_+'%) ed esterno ('+ex+'%): visione realistica. ';}}
-  // Apprendimento
-  const app2=sc.apprendimento;
-  if(app2){const topA=Object.entries(app2).sort((a,b)=>b[1].pct-a[1].pct);
-    t+='\n\n<strong>Come impari meglio.</strong> ';
-    t+='Stile dominante: <strong>'+topA[0][0]+'</strong> ('+topA[0][1].pct+'%). ';
-    if(topA[0][0]==='Attivo')t+='Impari facendo: cerca corsi con laboratori, project work e pratica diretta. ';
-    else if(topA[0][0]==='Riflessivo')t+='Impari osservando e analizzando: valorizza contesti con tempo per lo studio individuale. ';
-    else if(topA[0][0]==='Teorico')t+='La tua mente cerca struttura: i percorsi con solida base teorica ti sono congeniali. ';
-    else if(topA[0][0]==='Pragmatico')t+='Vuoi vedere l\'utilità concreta: cerca corsi con tirocini, stage e problem-solving reale. ';}
-  // Passioni
-  const pass=sc.passioni_personali;
-  if(pass){const topP=Object.entries(pass).sort((a,b)=>b[1].pct-a[1].pct).slice(0,2);
-    t+='\n\n<strong>Le tue passioni.</strong> ';
-    t+='<strong>'+topP[0][0]+'</strong> ('+topP[0][1].pct+'%)';
-    if(topP[1]&&topP[1][1].pct>40)t+=' e <strong>'+topP[1][0]+'</strong> ('+topP[1][1].pct+'%)';
-    t+='. Le passioni sono il segnale più autentico di chi sei. Verifica quanto le tue aree disciplinari di punta le intersecano. '}
-  // Storia
-  const st=sc.storia;
-  if(st){t+='\n\n<strong>Il tuo percorso scolastico.</strong> ';
-    const bar=st['Barriere']?.pct||0,met=st['Metodo di Studio']?.pct||0,rend=st['Rendimento Scolastico']?.pct||0;
-    if(met>60)t+='Metodo di studio consolidato ('+met+'%): risorsa preziosa per il ritmo universitario. ';
-    else if(met<35)t+='Metodo di studio da strutturare ('+met+'%): priorità prima dell\'iscrizione. ';
-    if(bar>50)t+='Barriere rilevanti nel percorso ('+bar+'%): tenerle presenti nella scelta del carico. ';
-    else if(bar<25)t+='Percorso relativamente fluido. ';
-    if(rend>60)t+='Rendimento scolastico solido ('+rend+'%). ';}
-  t+='\n\nRicorda: questi dati non decidono il tuo futuro. Sono una bussola, non una sentenza. Qualunque direzione sceglierai, porterai con te tutte le risorse che hai scoperto oggi.';
-  return t.replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>');
-}
-
-/* ===== NARRATIVE GENERATOR ===== */
-function genNarr(id,sc){
-  const hi=a=>sc[a]?.pct>=65,lo=a=>sc[a]?.pct<35;
-  let t='';
-  switch(id){
-  case 'fronteggiamento':
-    if(hi('Progettualità')&&hi('Ricerca di aiuto'))t='Profilo equilibrato: forte capacità di pianificazione unita a buona rete di supporto. Approccio maturo e flessibile al fronteggiamento.';
-    else if(hi('Progettualità'))t='Forte tendenza alla pianificazione strategica autonoma. Potresti beneficiare dal coltivare la rete di supporto interpersonale.';
-    else if(hi('Ricerca di aiuto'))t='Forte orientamento sociale nel fronteggiamento. Ti avvali del confronto con gli altri. Rafforza la pianificazione autonoma.';
-    else t='Entrambe le dimensioni sono in sviluppo. Il percorso universitario richiederà di potenziare sia la pianificazione che la rete di supporto.';break;
-  case 'coping':
-    if(hi('Attivo')&&lo('Evitante'))t='Stile di coping prevalentemente attivo e orientato al problema. Profilo adatto alle sfide del percorso accademico.';
-    else if(hi('Evitante'))t='Attenzione: tendenza significativa all\'evitamento. Sarà importante sviluppare strategie di fronteggiamento più attive e dirette.';
-    else if(hi('Emotivo'))t='Buona regolazione emotiva. Affiancare al coping emotivo anche un approccio più attivo al problem-solving rafforzerà il profilo.';
-    else t='Profilo di coping distribuito. Nessuna strategia prevalente: potenziale flessibilità adattiva.';break;
-  case 'locus':
-    if(hi('Interno')&&lo('Esterno'))t='Forte locus interno. Ti percepisci artefice del tuo percorso. Mantieni consapevolezza dei fattori contestuali reali senza sottovalutarli.';
-    else if(hi('Esterno'))t='Prevalenza di attribuzione esterna. Il percorso universitario richiederà di riconoscere e attivare il tuo potere di azione personale.';
-    else t='Equilibrio tra locus interno ed esterno. Profilo realistico che combina senso di agentività e consapevolezza del contesto.';break;
-  case 'cognitivi':
-    const topC=Object.entries(sc).sort((a,b)=>b[1].pct-a[1].pct).slice(0,3);
-    t='Intelligenze predominanti: '+topC.map(([k,v])=>'<strong>'+k+'</strong> ('+v.pct+'%)').join(', ')+'. Ogni profilo è unico e presenta punti di forza distintivi.';break;
-  case 'softskills':
-    const topS=Object.entries(sc).sort((a,b)=>b[1].pct-a[1].pct).slice(0,3);
-    const weakS=Object.entries(sc).filter(([k,v])=>v.pct<40).map(([k])=>k);
-    t='Competenze più sviluppate: '+topS.map(([k,v])=>k+' ('+v.pct+'%)').join(', ')+'. ';
-    if(weakS.length)t+='Da potenziare per il percorso universitario: '+weakS.join(', ')+'.';break;
-  case 'apprendimento':
-    const topA=Object.entries(sc).sort((a,b)=>b[1].pct-a[1].pct).slice(0,2);
-    t='Stili predominanti: '+topA.map(([k,v])=>'<strong>'+k+'</strong> ('+v.pct+'%)').join(' e ')+'. ';
-    if(topA[0]&&topA[0][0]==='Attivo')t+='Prediligi l\'esperienza diretta: cerca corsi con laboratori e project work.';
-    else if(topA[0]&&topA[0][0]==='Riflessivo')t+='Prediligi l\'osservazione e l\'analisi: valorizza i contesti con studio individuale e feedback.';
-    else if(topA[0]&&topA[0][0]==='Teorico')t+='Prediligi modelli e concetti: i percorsi con solida base teorica ti sono congeniali.';
-    else if(topA[0]&&topA[0][0]==='Pragmatico')t+='Prediligi l\'applicazione immediata: cerca corsi con tirocini, stage e problem-solving reale.';
-    break;
-  case 'interessi_uni':
-    const topI=Object.entries(sc).sort((a,b)=>b[1].pct-a[1].pct).slice(0,3);
-    t='Aree di maggiore interesse: '+topI.map(([k,v])=>'<strong>'+k+'</strong> ('+v.pct+'%)').join(', ')+'. ';
-    if(topI[0][1].pct>80)t+='Interesse molto marcato: ottimo punto di partenza per l\'orientamento.';
-    else if(topI[0][1].pct>60)t+='Interessi chiari: esplora i corsi nelle aree top con visite e open day.';
-    else t+='Interessi distribuiti: utile approfondire con esperienze concrete prima della scelta definitiva.';break;
-  case 'passioni_personali':
-    const topP=Object.entries(sc).sort((a,b)=>b[1].pct-a[1].pct).slice(0,3);
-    t='Passioni principali: '+topP.map(([k,v])=>'<strong>'+k+'</strong> ('+v.pct+'%)').join(', ')+'. Le passioni personali sono indicatori preziosi di motivazione intrinseca e coerenza con il percorso.';break;
-  case 'storia':
-    if(hi('Metodo di Studio'))t='Buon metodo di studio consolidato. ';else if(lo('Metodo di Studio'))t='Metodo di studio da strutturare prima dell\'ingresso in università. ';
-    else t='Metodo di studio nella media. ';
-    if(hi('Rendimento Scolastico'))t+='Rendimento scolastico solido. ';
-    if(hi('Barriere'))t+='Barriere significative segnalate nel percorso: è importante tenerne conto nella scelta. ';
-    else if(lo('Barriere'))t+='Percorso scolastico relativamente privo di ostacoli rilevanti. ';
-    if(hi('Esperienze Formative'))t+='Ricco bagaglio di esperienze formative extracurriculari.';break;
-  default:t='Analisi non disponibile.'}
-  return t;
-}
+/* ===== NARRAZIONE ===== */
+const HI=60,LO=35,NEG=50;
+function gN(r,rk){let t=`Ciao${S.ui.nome?' '+S.ui.nome:''},\n\nquesto report nasce dalle tue risposte. Non è un verdetto ma una mappa: leggila con curiosità, e discutila con chi ti segue.\n\n`;
+if(rk.length){const a=rk.slice(0,3);t+=`**Il tuo orientamento disciplinare.** Le aree che emergono di più sono **${a[0].area}** (${a[0].pct}%)`;if(a[1])t+=`, **${a[1].area}** (${a[1].pct}%)`;if(a[2]&&a[2].pct>30)t+=` e **${a[2].area}** (${a[2].pct}%)`;t+='. ';const vic=rk.filter((x,i)=>i>0&&a[0].raw-x.raw<5).length;if(a[0].pct>70&&!vic)t+='La prima area si stacca con chiarezza: un buon punto di partenza. ';else if(a[0].pct>50)t+='Gli interessi sono chiari e praticabili. ';else t+='Gli interessi sono distribuiti: esplora più percorsi prima di decidere. ';if(vic)t+=`${vic===1?'Un\'altra area è':'Altre '+vic+' aree sono'} a meno di 5 punti dalla prima: consideral${vic===1?'a':'e'} alla pari. `;}
+else t+='**Il tuo orientamento disciplinare.** Compila la sezione Interessi Disciplinari Universitari per vedere le aree più vicine a te. ';
+const v=(s,a)=>r[s].areas[a].pct;
+let x='';const p=v('fronteggiamento','Progettualità'),ai=v('fronteggiamento','Ricerca di aiuto');
+if(p!==null&&ai!==null){if(p>HI&&ai>HI)x+=`Sai pianificare (${p}%) e sai chiedere aiuto (${ai}%): due risorse che si completano. `;else if(p>=ai)x+=`Ti affidi più alla pianificazione (${p}%) che alla ricerca di aiuto (${ai}%). All'università ricevimenti, tutor e gruppi di studio contano: usali. `;else x+=`Cerchi il confronto con gli altri (${ai}%) più che pianificare in autonomia (${p}%). Allenati a preparare un piano prima di chiedere. `;}
+const at=v('coping','Attivo'),ev=v('coping','Evitante');
+if(at!==null&&ev!==null){if(ev>NEG)x+=`La componente evitante è significativa (${ev}%): all'università le scadenze si accumulano, quindi conviene lavorarci. `;else if(at>HI&&ev<LO)x+=`Affronti le difficoltà in modo diretto (coping attivo ${at}%). `;else x+=`Il tuo modo di gestire lo stress è equilibrato (attivo ${at}%, evitante ${ev}%). `;}
+const li=v('locus','Interno'),le=v('locus','Esterno');
+if(li!==null&&le!==null){if(li>le+15)x+=`Vedi nel tuo impegno la leva principale dei risultati (locus interno ${li}%). `;else if(le>li+15)x+=`Tendi ad attribuire i risultati a fattori esterni (${le}%): potresti avere più margine d'azione di quanto pensi. `;else x+=`Tieni insieme impegno personale (${li}%) e circostanze esterne (${le}%). `;}
+if(x)t+='\n\n**Come affronti le sfide.** '+x;
+const ss=ordA(r.softskills);if(ss.length>3)t+=`\n\n**Come ti muovi nello studio.** Punti di forza: ${ss[0][0]} (${ss[0][1].pct}%) e ${ss[1][0]} (${ss[1][1].pct}%). Margine di crescita: ${ss[ss.length-1][0]} (${ss[ss.length-1][1].pct}%). `;
+const al=ordA(r.apprendimento);if(al.length)t+=`\n\n**Come impari meglio.** Stile più presente: **${al[0][0]}** (${al[0][1].pct}%). ${STILE[al[0][0]]} `;
+const pa=ordA(r.passioni_personali);if(pa.length){t+=`\n\n**Le tue passioni.** ${pa[0][0]} (${pa[0][1].pct}%)`;if(pa[1]&&pa[1][1].pct>40)t+=` e ${pa[1][0]} (${pa[1][1].pct}%)`;t+='. Guarda quanto si incrociano con le aree di studio in cima alla classifica. ';}
+let y='';const me=v('storia','Metodo di Studio'),ba=v('storia','Barriere');
+if(me!==null){if(me>HI)y+=`Il metodo di studio è consolidato (${me}%). `;else if(me<LO)y+=`Il metodo di studio è da strutturare (${me}%): è la priorità prima dell'iscrizione. `;else y+=`Il metodo di studio è in costruzione (${me}%). `;}
+if(ba!==null){if(ba>NEG)y+=`Hai incontrato ostacoli rilevanti (${ba}%): tienine conto nella scelta del carico e cerca da subito i servizi di supporto dell'ateneo. `;else if(ba<25)y+='Il percorso è stato relativamente fluido. ';}
+if(y)t+='\n\n**Il tuo percorso scolastico.** '+y;
+return t+'\n\nRicorda: questi dati non decidono il tuo futuro. Sono una bussola, non una sentenza.';}
+const STILE={'Attivo':'Impari facendo: cerca corsi con laboratori, progetti e pratica diretta.','Riflessivo':'Impari osservando e analizzando: ti serve tempo per lo studio individuale.','Teorico':'Cerchi struttura: i percorsi con una base teorica solida ti sono congeniali.','Pragmatico':'Vuoi vedere l\'utilità concreta: cerca corsi con tirocini, casi reali e problemi da risolvere.'};
+function gS(id,sec){const a=sec.areas,tp=ordA(sec);if(!tp.length)return'Sezione non ancora compilata.';const f=n=>a[n]&&a[n].pct!==null?a[n].pct:null,l=k=>tp.slice(0,k).map(([n,d])=>`<strong>${n}</strong> (${d.pct}%)`).join(', ');
+switch(id){
+case'fronteggiamento':{const p=f('Progettualità'),r=f('Ricerca di aiuto');if(p>HI&&r>HI)return'Pianificazione e rete di supporto sono entrambe presenti.';if(p>HI)return'Prevale la pianificazione autonoma. Può essere utile coltivare anche la rete di supporto.';if(r>HI)return'Prevale il confronto con gli altri. Può essere utile rafforzare la pianificazione autonoma.';return'Entrambe le dimensioni hanno margine di crescita: all\'università serviranno tutte e due.';}
+case'coping':{const e=f('Evitante'),t=f('Attivo');if(e>NEG)return'Attenzione alla tendenza a evitare o rimandare: va affiancata da strategie più dirette.';if(t>HI&&e<LO)return'Prevale un approccio attivo e orientato al problema.';return'Profilo distribuito, senza una strategia nettamente prevalente.';}
+case'locus':{const i=f('Interno'),e=f('Esterno');if(i>e+15)return'Prevale la convinzione di poter incidere sui propri risultati.';if(e>i+15)return'Prevale l\'attribuzione dei risultati a cause esterne: vale la pena parlarne con chi ti segue.';return'Equilibrio tra impegno personale e peso delle circostanze.';}
+case'softskills':{const w=Object.entries(a).filter(([,d])=>d.pct!==null&&d.pct<40).map(([n])=>n);return`Più presenti: ${l(3)}.${w.length?' Da rafforzare: '+w.join(', ')+'.':''}`;}
+case'apprendimento':return`Stili più presenti: ${l(2)}. ${STILE[tp[0][0]]}`;
+case'storia':{const m=f('Metodo di Studio'),b=f('Barriere'),r=f('Rendimento Scolastico'),e=f('Esperienze Formative');return[m===null?'':m>HI?'Metodo di studio consolidato.':m<LO?'Metodo di studio da strutturare.':'Metodo di studio in costruzione.',r!==null&&r>HI?'Rendimento solido nel complesso.':'',b===null?'':b>NEG?'Ostacoli significativi nel percorso: da considerare nella scelta.':b<25?'Pochi ostacoli rilevanti.':'',e!==null&&e>HI?'Molte esperienze oltre le lezioni.':''].filter(Boolean).join(' ');}
+default:return`Più presenti: ${l(3)}.`;}}
 
 /* ===== REPORT ===== */
-function showReport(){
-  sCeleb();charts.forEach(c=>{try{c.destroy()}catch(e){}});charts=[];
-  $('sticky-header').style.display='none';$('sticky-footer').style.display='none';$('progress-container').style.display='none';
-  const sn=$('stickyNav');if(sn)sn.style.display='none';
-  const sc=calcAllScores(),ranking=calcMatch();
-  const displayDate=userDate?new Date(userDate).toLocaleDateString('it-IT'):new Date().toLocaleDateString('it-IT');
-  let h='<div class="rp"><div class="ph"><h1>\ud83c\udf93 Report Orientamento Universitario</h1><p>'+(userName||'Utente')+' \u2022 Età: '+(userAge||'—')+' \u2022 '+displayDate+'</p></div>';
-  h+='<div class="tb no-print"><button class="btn btn-p btn-sm" onclick="showHub()">\u2190 Menu</button><button class="btn btn-s btn-sm" onclick="window.print()">\ud83d\udda8 Stampa PDF</button><button class="btn btn-s btn-sm" onclick="saveState()">\ud83d\udcbe JSON</button><button class="btn btn-s btn-sm" onclick="showOpReport()">\ud83d\udc68\u200d\ud83c\udfeb Operatore</button><button class="btn btn-s btn-sm" onclick="exMD()">\ud83d\udcc4 Markdown</button></div>';
-  /* NARRAZIONE GLOBALE */
-  h+='<div class="rc"><h3>\ud83d\udcd6 La tua narrazione</h3><div class="nt">'+genNarrGlobal(sc,ranking)+'</div></div>';
-  /* RANKING */
-  h+='<div class="rc"><h3>\ud83c\udfc6 Ranking Aree Disciplinari</h3>';
-  h+='<p style="font-size:.82em;color:var(--text-sec);margin-bottom:12px">Suggerimenti praticabili basati su interessi, competenze e stile cognitivo emersi dalla compilazione.</p>';
-  ranking.forEach((r,i)=>{
-    const info=areaInfo[r.area];
-    const avail=atenei.filter(a=>a.aree.includes(r.area));
-    h+='<div class="sbc"><div class="sbl"><span>'+(i+1)+'. '+r.area+(i<3?' \u2b50':'')+'</span><span>'+r.pct+'%</span></div><div class="sb"><div class="sbf" style="width:'+r.pct+'%;'+(i<3?'background:linear-gradient(90deg,var(--amber),var(--green))':'')+'">\u200b</div></div></div>';
-    if(i<5&&info){h+='<div style="margin:-4px 0 12px 16px;font-size:.78em;color:var(--text-sec);line-height:1.6"><strong>'+info.desc+'</strong><br>Corsi: '+info.corsi.join(', ')+'<br>Sbocchi: '+info.sbocchi.join(', ')+'<br>Test: '+info.test+' \u2022 Carico: '+info.carico+' \u2022 Stile: '+info.stile+(avail.length?' \u2022 Disponibile in Lombardia/online: '+avail.map(a=>a.nome).join(', '):'')+'</div>'}
-  });
-  h+='</div>';
-  /* Per-section charts */
-  enabledQ.forEach((qi,idx)=>{
-    const q=Q[qi],s=sc[q.id];if(!s)return;
-    h+='<div class="rc"><h3>'+q.icon+' '+q.title+'</h3><div class="cc"><canvas id="ch'+idx+'"></canvas></div>';
-    Object.keys(s).forEach(k=>{const v=s[k];h+='<div class="sbc"><div class="sbl"><span>'+k+(v.neg?' \u26a0':'')+'</span><span>'+v.pct+'%</span></div><div class="sb"><div class="sbf" style="width:'+v.pct+'%;'+(v.neg?'background:linear-gradient(90deg,var(--rose),var(--amber))':'')+'">\u200b</div></div></div>'});
-    h+='<div class="nt">'+genNarr(q.id,s)+'</div></div>';
-  });
-  h+='</div>';
-  app.innerHTML=h;
-  setTimeout(()=>{enabledQ.forEach((qi,idx)=>{
-    const q=Q[qi],s=sc[q.id];if(!s)return;
-    const cv=document.getElementById('ch'+idx);if(!cv)return;
-    const labels=Object.keys(s),data=labels.map(k=>s[k].pct);
-    const colors=labels.map((_,i)=>'hsla('+(((i*360/labels.length)+220)%360)+',65%,55%,.7)');
-    const ch=new Chart(cv,{type:labels.length>5?'radar':'bar',data:{labels,datasets:[{label:q.title,data,backgroundColor:colors,borderColor:colors.map(c=>c.replace('.7)','.9)')),borderWidth:2,fill:labels.length>5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:labels.length>5?{r:{min:0,max:100,ticks:{stepSize:25}}}:{y:{min:0,max:100},x:{ticks:{font:{size:9}}}}}});
-    charts.push(ch);
-  })},250);
-}
+function sR(){S.screen='report';pCom();R();window.scrollTo({top:0,behavior:'smooth'});}
+const cEl=l=>l.map(([c,n])=>`<span class="cls"><b>${c}</b> ${n}</span>`).join('');
+const legTxt=()=>S.meta&&S.meta.legacy?`File importato da una versione precedente dell'app${S.meta.origTimestamp?' (salvato il '+S.meta.origTimestamp.split('T')[0]+')':''}. Le domande cambiate non sono state importate (${S.meta.ignored} risposte) e i punteggi sono ricalcolati con il calcolo v${SCORING_VERSION}.`:'';
+function rR(){const r=cS(),rk=cM(r),cl=['#6366f1','#8b5cf6','#0891b2','#d97706','#059669','#e11d48','#ec4899','#14b8a6','#a855f7','#ef4444'],n=nTot();
+const chi=[S.ui.nome,S.ui.eta?S.ui.eta+' anni':'',dIt()].filter(Boolean).map(esc).join(' · ');
+let h=`<div class="rp"><div class="ph"><h1>🎓 Orientamento Universitario — Report Personale</h1><p>${chi}</p></div>
+<div class="tb no-print"><button class="btn btn-s btn-sm" onclick="bH()">← Menu</button><button class="btn btn-p btn-sm" onclick="window.print()">🖨️ Stampa / PDF</button><button class="btn btn-s btn-sm" onclick="sOR()">📋 Report Operatore</button><button class="btn btn-s btn-sm" onclick="exMD()">📄 Markdown</button><button class="btn btn-s btn-sm" onclick="eS()">💾 Esporta</button></div>
+<div class="no-print" style="text-align:center;margin-bottom:24px;"><h2 style="font-family:'Playfair Display',serif;font-size:1.8em;">Il tuo profilo di orientamento</h2><p style="color:var(--text-sec);">${chi}</p></div>`;
+if(legTxt())h+=`<div class="rc avv">${esc(legTxt())}</div>`;
+if(n<TOT)h+=`<div class="rc avv"><strong>Report parziale:</strong> ${n} risposte su ${TOT}. I risultati sono provvisori.</div>`;
+h+=`<div class="rc"><h3>📖 La tua narrazione</h3><div class="nt">${esc(gN(r,rk)).replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>')}</div></div>`;
+if(rk.length){h+=`<div class="rc"><h3>🏆 Aree disciplinari</h3><p class="sm">La classifica unisce interessi (55%), passioni (15%), rendimento nelle materie collegate (10%), orientamenti cognitivi (10%) e stile di apprendimento (10%). Differenze sotto i 5 punti non sono significative.</p>`;
+rk.forEach((x,i)=>{const f=areaInfo[x.area];h+=`<div class="${i<5?'blk':''}"><div class="sbc"><div class="sbl"><span>${i+1}. ${x.area}${i<3?' ⭐':''}</span><span>${x.pct}%</span></div><div class="sb"><div class="sbf" style="width:${x.pct}%;${i<3?'background:linear-gradient(90deg,var(--amber),var(--green));':''}"></div></div></div>`;
+if(i<5)h+=`<div class="ar"><p>${f.desc}</p><p class="sm">Da dove viene il punteggio: ${pTxt(x.parts)}.</p><p><strong>Classi di laurea triennale</strong></p><div>${cEl(f.cl)}</div>${f.cu?`<p><strong>Lauree magistrali a ciclo unico</strong></p><div>${cEl(f.cu)}</div>`:''}<p><strong>Accesso:</strong> ${f.acc}</p><p><strong>Dopo la triennale:</strong> ${f.sb}</p><p><strong>Da sapere:</strong> ${f.oltre}</p></div>`;h+='</div>';});
+h+=`<p class="sm">Classi di laurea verificate sugli atti del Ministero (${CLASSI_AL}). Test e scadenze cambiano ogni anno e da un ateneo all'altro: controlla sempre il bando. Per cercare i corsi attivi in ogni classe: <a href="https://www.universitaly.it" target="_blank" rel="noopener">universitaly.it</a>.</p></div>`;}
+Q.forEach(q=>{const qr=r[q.id];h+=`<div class="rc"><h3>${q.icon} ${q.title}</h3>`;Object.entries(qr.areas).forEach(([nm,d],i)=>{const c=d.neg?(d.pct>60?'#e11d48':d.pct>35?'#d97706':'#059669'):cl[i%cl.length];
+h+=`<div class="sbc"><div class="sbl"><span>${nm}${d.neg?' ⚠️':''}</span><span>${d.pct===null?'non compilata':`${d.score}/${d.max} (${d.pct}%)`}</span></div><div class="sb"><div class="sbf" style="width:${d.pct||0}%;background:${c};"></div></div></div>`;});
+if(ordA(qr).length)h+=`<div class="cc"><canvas id="ch-${q.id}"></canvas></div>`;h+=`<div class="nt">${gS(q.id,qr)}</div></div>`;});
+h+=`<p style="text-align:center;color:var(--text-mut);font-size:.72em;margin-top:8px;">App ${APP_VERSION} · calcolo punteggi v${SCORING_VERSION}</p></div>`;ap.innerHTML=h;setTimeout(()=>rCh(r),100);}
 
-/* ===== OPERATOR REPORT ===== */
-function showOpReport(){
-  const sc=calcAllScores(),ranking=calcMatch();
-  const displayDate=userDate?new Date(userDate).toLocaleDateString('it-IT'):new Date().toLocaleString('it-IT');
-  let t='=== REPORT OPERATORE - ORIENTAMENTO UNIVERSITARIO ===\n';
-  t+='Data: '+displayDate+'\nNome: '+(userName||'N/D')+'\nEtà: '+(userAge||'N/D')+'\nSezioni: '+enabledQ.map(i=>Q[i].title).join(', ')+'\n\n';
-  t+='--- ISTRUZIONI PER L\'IA ---\nAnalizza questo profilo per orientamento universitario.\n[R] = scala inversa (alto = negativo). [NEG] = area barriere.\n\n';
-  enabledQ.forEach(qi=>{
-    const q=Q[qi],s=sc[q.id];if(!s)return;
-    t+='=== '+q.title.toUpperCase()+' ===\n'+q.instruction+'\n\nRisposte:\n';
-    q.items.forEach(it=>{const v=(answers[q.id]||{})[it.n];t+='  '+it.n+'. '+it.t+(it.r?' [R]':'')+' => '+(v!==undefined?v:'N/R')+'\n'});
-    t+='\nPunteggi:\n';
-    Object.entries(s).forEach(([k,v])=>{t+='  '+k+(v.neg?' [NEG]':'')+': '+v.sum+'/'+v.max+' ('+v.pct+'%) - '+v.desc+'\n'});
-    t+='\n';
-  });
-  t+='--- RANKING AREE DISCIPLINARI ---\n';
-  ranking.forEach((r,i)=>{t+=(i+1)+'. '+r.area+': '+r.pct+'%\n'});t+='\n';
-  const topA=ranking[0]?.area||'[area]',info=areaInfo[topA]||{};
-  const appSc=sc.apprendimento;
-  t+='=== PROMPT IA PRE-CONFEZIONATI ===\n\n';
-  t+='PROMPT 1 – Approfondimento Profilo:\n"Analizza questo profilo di orientamento universitario.\nArea principale: '+topA+'\nCoping: '+(sc.coping?Object.entries(sc.coping).map(([k,v])=>k+' '+v.pct+'%').join(', '):'N/D')+'\nLocus: '+(sc.locus?Object.entries(sc.locus).map(([k,v])=>k+' '+v.pct+'%').join(', '):'N/D')+'\nStile apprendimento: '+(appSc?Object.entries(appSc).map(([k,v])=>k+' '+v.pct+'%').join(', '):'N/D')+'\nSuggerisci strategie metacognitive e risorse utili per il percorso universitario."\n\n';
-  t+='PROMPT 2 – Corsi Praticabili:\n"Cerca corsi in '+topA+' presso università accessibili dalla Lombardia.\nTest d\'accesso richiesto: '+(info.test||'da verificare')+'\nStile di apprendimento predominante: '+(appSc?Object.entries(appSc).sort((a,b)=>b[1].pct-a[1].pct)[0][0]:'N/D')+'\nPer ogni corso: nome, ateneo, link, requisiti, modalità d\'esame."\n\n';
-  t+='PROMPT 3 – Piano di Sviluppo:\n"Per '+topA+', traccia percorso completo:\n- Triennale consigliata + Magistrale coerente\n- Competenze da sviluppare rispetto al profilo emerso\n- Esperienze extra (tirocini, Erasmus, associazioni)\n- Sbocchi professionali realistici e mercato del lavoro attuale"\n\n';
-  t+='PROMPT 4 – Analisi Completa:\n"Profilo completo studente '+(userName||'N/D')+':\n';
-  enabledQ.forEach(qi=>{const q=Q[qi],s=sc[q.id];if(!s)return;t+=q.title+': '+JSON.stringify(Object.fromEntries(Object.entries(s).map(([k,v])=>[k,v.pct+'%'])))+'\n'});
-  t+='Ranking: '+ranking.slice(0,5).map(r=>r.area+' '+r.pct+'%').join(', ')+'\nAnalizza punti di forza, aree critiche, coerenza tra interessi e competenze. Suggerisci 3 azioni concrete."\n\n';
-  t+='=== FINE ===\nGenera:\n1. Profilo attitudinale e motivazionale\n2. Punti di forza e aree da sviluppare\n3. Coerenza interessi/competenze/stile cognitivo\n4. Percorso universitario consigliato\n5. Strategie metacognitive personalizzate\n6. Suggerimenti operativi per la scelta\n7. Segnali di attenzione\n';
-  $('opT').value=t;$('opM').classList.add('act');
-}
+function rCh(r){if(typeof Chart==='undefined')return;const nar=window.innerWidth<600;const w=l=>{const o=[];let c='';l.split(' ').forEach(x=>{if((c+' '+x).length>16&&c){o.push(c);c=x;}else c=c?c+' '+x:x;});o.push(c);return o;};
+Q.forEach(q=>{const cv=document.getElementById('ch-'+q.id);if(!cv)return;const A=r[q.id].areas,lb=Object.keys(A),dt=lb.map(l=>A[l].pct||0);
+if(lb.length>=4)new Chart(cv,{type:'radar',data:{labels:lb.map(w),datasets:[{label:q.title,data:dt,backgroundColor:'rgba(79,70,229,.08)',borderColor:'rgba(79,70,229,.65)',borderWidth:2,pointBackgroundColor:'rgba(79,70,229,1)',pointBorderColor:'#fff',pointRadius:3}]},options:{responsive:true,maintainAspectRatio:false,scales:{r:{beginAtZero:true,max:100,ticks:{stepSize:25,color:'#94a3b8',backdropColor:'transparent',font:{size:9}},grid:{color:'rgba(0,0,0,.05)'},pointLabels:{color:'#64748b',font:{size:nar?8:10,family:'Source Sans 3'}}}},plugins:{legend:{display:false}}}});
+else new Chart(cv,{type:'bar',data:{labels:lb,datasets:[{data:dt,backgroundColor:['rgba(99,102,241,.8)','rgba(139,92,246,.8)','rgba(8,145,178,.8)'].slice(0,lb.length),borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',scales:{x:{beginAtZero:true,max:100,grid:{color:'rgba(0,0,0,.03)'},ticks:{color:'#94a3b8'}},y:{afterFit:a=>{a.width+=18;},grid:{display:false},ticks:{color:'#64748b',font:{family:'Source Sans 3',size:11}}}},plugins:{legend:{display:false}}}});});}
 
-function cpOp(){navigator.clipboard.writeText($('opT').value).then(()=>toast('Copiato! \u2713')).catch(()=>{$('opT').select();document.execCommand('copy');toast('Copiato! \u2713')})}
-function clMo(){$('opM').classList.remove('act')}
+function opTxt(){const r=cS(),rk=cM(r),n=nTot();let t=`=== REPORT ORIENTAMENTO UNIVERSITARIO ===\nNome: ${S.ui.nome}\nEtà: ${S.ui.eta}\nData: ${S.ui.data}\nApp: ${APP_VERSION} - Calcolo punteggi: v${SCORING_VERSION}\nRisposte: ${n}/${TOT}${n<TOT?' (compilazione parziale)':''}\n`;
+if(S.meta&&S.meta.legacy)t+=`Origine dati: file di una versione precedente dell'app (formato ${S.meta.origFormat}${S.meta.origTimestamp?', salvato il '+S.meta.origTimestamp:''}). Punteggi ricalcolati con il calcolo v${SCORING_VERSION}. Le domande cambiate non sono state importate (${S.meta.ignored} risposte).\n`;
+t+=`\n--- LEGENDA ---\n(inv) = item conteggiato al contrario nel punteggio della sua area (4 - risposta). La risposta riportata è quella data dalla persona; i punteggi delle aree sono già calcolati con l'inversione.\n[NEG] = area in cui un punteggio alto indica una difficoltà.\nN/R = nessuna risposta. Le percentuali sono calcolate sulle risposte date.\nIl questionario raccoglie come la persona si descrive: non misura capacità né rendimento reale.\n`;
+Q.forEach(q=>{const sc=s=>s.map(o=>o.v+'='+o.l).join(', '),al=q.items.filter(i=>i.s);t+=`\n=== ${q.title.toUpperCase()} ===\n${q.instruction}\nScala: ${sc(q.scale)}\n`;if(al.length)t+=`Scala delle domande ${al[0].n}-${al[al.length-1].n}: ${sc(al[0].s)}\n`;t+='\nRisposte:\n';q.items.forEach(it=>{const v=S.ans[q.id+'_'+it.n];t+=`  ${it.n}. ${it.t}${(q.areas[it.a].inv||[]).includes(it.n)?' (inv)':''} => ${v!==undefined?v:'N/R'} (${it.a})\n`;});t+='\nPunteggi:\n';for(const[nm,d] of Object.entries(r[q.id].areas))t+=`  ${nm}${d.neg?' [NEG]':''}: ${d.pct===null?'N/R':`${d.score}/${d.max} (${d.pct}%)`}${d.answered&&d.answered<d.total?` [${d.answered} risposte su ${d.total}]`:''} - ${d.desc}\n`;});
+t+=`\n=== CLASSIFICA AREE DISCIPLINARI ===\nPesi: interessi 55%, passioni 15%, rendimento nelle materie collegate 10%, orientamenti cognitivi 10%, stile di apprendimento 10%. Se manca una componente, il peso si ridistribuisce sulle altre. Differenze sotto i 5 punti non sono significative.\n`;
+if(rk.length)rk.forEach((x,i)=>{const f=areaInfo[x.area];t+=`${i+1}. ${x.area}: ${x.pct}% (${pTxt(x.parts)})\n   Classi: ${f.cl.concat(f.cu||[]).map(c=>c[0]).join(', ')}\n`;});else t+='N/R: sezione Interessi Disciplinari Universitari non compilata.\n';
+return t+'\n=== FINE ===\n';}
+function sOR(){document.getElementById('opT').value=opTxt();document.getElementById('opM').classList.add('act');}
+function cpOp(b){const ta=document.getElementById('opT');const ok=()=>{b.textContent='✓ Copiato!';setTimeout(()=>b.textContent='📋 Copia negli appunti',1800);};const alt=()=>{ta.focus();ta.select();try{if(document.execCommand('copy')){ok();return;}}catch(e){}showToast('Seleziona il testo e copialo a mano','⚠','warn');};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ta.value).then(ok).catch(alt);else alt();}
+function clMo(){document.getElementById('opM').classList.remove('act');}
 
-/* ===== EXPORT MARKDOWN ===== */
-function exMD(){
-  const sc=calcAllScores(),ranking=calcMatch();
-  let md='# Report Orientamento Universitario\n\n';
-  md+='**Utente:** '+(userName||'N/D')+' | **Data:** '+new Date().toLocaleDateString('it-IT')+'\n\n';
-  md+='## Ranking Aree Disciplinari\n\n';
-  ranking.forEach((r,i)=>{md+=(i+1)+'. **'+r.area+'**: '+r.pct+'%\n'});md+='\n';
-  enabledQ.forEach(qi=>{
-    const q=Q[qi],s=sc[q.id];if(!s)return;
-    md+='## '+q.icon+' '+q.title+'\n\n';
-    Object.entries(s).forEach(([k,v])=>{md+='- **'+k+'**: '+v.pct+'%'+(v.neg?' ⚠':'')+'\n'});
-    md+='\n> '+genNarr(q.id,s).replace(/<[^>]+>/g,'')+'\n\n';
-  });
-  const blob=new Blob([md],{type:'text/markdown'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download='orientamento_uni_'+(userName||'utente')+'_'+new Date().toISOString().slice(0,10)+'.md';
-  a.click();toast('Markdown esportato! \u2713');
-}
+/* ===== ESPORTA / IMPORTA ===== */
+const pul=s=>(s||'sessione').replace(/[^a-zA-Z0-9àèéìòùÀÈÉÌÒÙ]/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'')||'sessione';
+function stamp(){const d=new Date(),z=x=>String(x).padStart(2,'0');return d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes());}
+function dl(txt,type,name){const u=URL.createObjectURL(new Blob([txt],{type}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+function eS(){const num=getNextSaveNum();const d={version:FILE_FORMAT,saveNumber:num,appVersion:APP_VERSION,scoringVersion:SCORING_VERSION,timestamp:new Date().toISOString(),userInfo:S.ui,answers:S.ans};if(S.meta&&S.meta.legacy)d.importedFrom={format:S.meta.origFormat,timestamp:S.meta.origTimestamp||null,ignored:S.meta.ignored};dl(JSON.stringify(d,null,2),'application/json',`${num}_${stamp()}_orientamento_uni_${pul(S.ui.nome)}.json`);pCom();dirty=false;showToast('Esportato #'+num,'📥');}
+function exMD(){const r=cS(),rk=cM(r);let m=`# Report Orientamento Universitario\n\n**Nome:** ${S.ui.nome||'N/D'} | **Età:** ${S.ui.eta||'N/D'} | **Data:** ${dIt()}\n\nApp ${APP_VERSION} · calcolo punteggi v${SCORING_VERSION} · risposte ${nTot()}/${TOT}\n\n`;if(legTxt())m+=`> ${legTxt()}\n\n`;m+=`## Narrazione\n\n${gN(r,rk)}\n\n## Aree disciplinari\n\n`;rk.forEach((x,i)=>{const f=areaInfo[x.area];m+=`${i+1}. **${x.area}**: ${x.pct}% (${pTxt(x.parts)})\n`;if(i<5)m+=f.cl.concat(f.cu||[]).map(c=>`   - ${c[0]} ${c[1]}\n`).join('');});Q.forEach(q=>{m+=`\n## ${q.title}\n\n`;for(const[n,d] of Object.entries(r[q.id].areas))m+=`- **${n}**: ${d.pct===null?'non compilata':d.pct+'%'}${d.neg?' (alto = difficoltà)':''}\n`;m+=`\n> ${gS(q.id,r[q.id]).replace(/<[^>]+>/g,'')}\n`;});dl(m,'text/markdown',`${stamp()}_orientamento_uni_${pul(S.ui.nome)}.md`);showToast('Markdown esportato','📄');}
+function tI(){document.getElementById('impI').click();}
+/* File delle versioni precedenti (marzo 2026): risposte annidate per sezione. Si importano solo le domande rimaste uguali. */
+function old2new(sec,n,oldInt){switch(sec){case'softskills':case'cognitivi':return null;case'locus':return n===5||n===6?null:n;case'storia':return n>=11?null:n;case'passioni_personali':return n===1?null:n;case'interessi_uni':{if(oldInt||n===29)return null;const p=Math.floor((n-1)/13);return p*14+((n-1)%13)+1;}default:return n;}}
+function nImp(d){if(!d||typeof d!=='object'||!d.answers||typeof d.answers!=='object')throw new Error('il file non contiene risposte del questionario.');
+const known=new Set();Q.forEach(q=>q.items.forEach(it=>known.add(q.id+'_'+it.n)));const ok=v=>{const n=typeof v==='string'&&v!==''?Number(v):v;return Number.isInteger(n)&&n>=0&&n<=4?n:null;};
+const ans={};let ignored=0,legacy=false;const uni=String(d.appVersion||'').startsWith('UNI-');const nested=Object.values(d.answers).some(v=>v&&typeof v==='object');
+if(uni){for(const[k,v] of Object.entries(d.answers)){const n=ok(v);if(known.has(k)&&n!==null)ans[k]=n;else ignored++;}legacy=!d.scoringVersion||d.scoringVersion<SCORING_VERSION;}
+else if(nested&&('interessi_uni'in d.answers||'softskills'in d.answers||'apprendimento'in d.answers||'fronteggiamento'in d.answers||'coping'in d.answers||'locus'in d.answers||'cognitivi'in d.answers)){legacy=true;const oldInt=!d.userInfo||'livello'in d.userInfo;for(const[sec,o] of Object.entries(d.answers))for(const[n0,v] of Object.entries(o||{})){const n=old2new(sec,Number(n0),oldInt),k=sec+'_'+n,x=ok(v);if(n!==null&&known.has(k)&&x!==null)ans[k]=x;else ignored++;}}
+else throw new Error('non è un file dell\'app Orientamento Universitario'+(d.appVersion?' (versione indicata nel file: '+d.appVersion+')':'')+'.');
+const u=d.userInfo||{nome:d.userName};const s=x=>x!=null?String(x):'';
+return{ans,ui:{nome:s(u.nome),eta:s(u.eta),data:/^\d{4}-\d{2}-\d{2}$/.test(s(u.data))?s(u.data):''},meta:{legacy,origFormat:typeof d.version==='number'?d.version:1,origTimestamp:s(d.timestamp)||null,ignored}};}
+function hImp(e){const f=e.target.files[0];if(!f)return;if(nTot()>0&&!confirm('Il file sostituirà le risposte presenti ora nell\'app. Continuare?')){e.target.value='';return;}const r=new FileReader();r.onload=ev=>{let d;try{d=JSON.parse(ev.target.result);}catch(er){alert('File non valido: non è un file JSON leggibile.');return;}try{const x=nImp(d);S.ans=x.ans;S.ui=x.ui;S.meta=x.meta;S.cQ=null;S.screen='hub';pSta();R();autoSave();if(x.meta.legacy)setTimeout(()=>alert('File di una versione precedente dell\'app.\n\nRisposte importate: '+Object.keys(x.ans).length+'\nRisposte a domande cambiate, da ricompilare: '+x.meta.ignored+'\n\nNel menu vedi quali sezioni completare.'),300);}catch(er){alert('File non valido: '+er.message);}};r.readAsText(f);e.target.value='';}
 
-/* ===== INIT ===== */
-window.addEventListener('scroll',()=>{const h=$('sticky-header');if(!h||h.style.display==='none')return;if(window.scrollY>70)h.classList.add('compact');else h.classList.remove('compact');});
-showWelcome();
-</script></body></html>
+/* ===== SALVATAGGIO AUTOMATICO E RIPRISTINO ===== */
+const Storage=(()=>{let mem={};let av=false;try{const k='__t_'+Math.random();localStorage.setItem(k,'1');localStorage.removeItem(k);av=true;}catch(e){av=false;}
+return{available:av,get(k){if(av){try{return localStorage.getItem(k);}catch(e){}}return mem[k]||null;},set(k,v){if(av){try{localStorage.setItem(k,v);return true;}catch(e){}}mem[k]=v;return false;},remove(k){if(av){try{localStorage.removeItem(k);}catch(e){}}delete mem[k];}};})();
+const KEY_SESSION='appUNI_session_current';const KEY_COUNTER='appUNI_export_counter';
+let dirty=false;let saveTimer=null;
+function showToast(txt,icon,type){const t=document.getElementById('toast');document.getElementById('toastIc').textContent=icon||'💾';document.getElementById('toastTx').textContent=txt||'Salvato';t.className='';if(type)t.classList.add(type);void t.offsetWidth;t.classList.add('show');clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove('show'),1600);}
+function updateBadge(ok){const w=document.getElementById('svBadgeWrap'),b=document.getElementById('svBadge');if(ok!==undefined)b._ok=ok;if(S.screen==='welcome'||S.screen==='report'||b._ok===undefined){w.classList.remove('show');return;}w.classList.add('show');if(ok!==undefined)b._t=new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});b.classList.toggle('mem',!b._ok);document.getElementById('svBadgeTxt').textContent=(b._ok?'Salvato ':'⚠ Non salvato ')+b._t;}
+function salva(){saveTimer=null;const ok=Storage.set(KEY_SESSION,JSON.stringify({v:FILE_FORMAT,sv:SCORING_VERSION,ts:new Date().toISOString(),ui:S.ui,ans:S.ans,meta:S.meta||null}));if(ok)showToast(encMsg||'Salvato',encMsg?'🎉':'💾');else showToast('Memoria temporanea — esporta','⚠','warn');encMsg='';updateBadge(ok);}
+function autoSave(){dirty=true;if(!saveTimer)saveTimer=setTimeout(salva,180);}
+function loadPending(){try{const d=JSON.parse(Storage.get(KEY_SESSION));if(d&&d.ans&&Object.keys(d.ans).length>0)return d;}catch(e){}return null;}
+function showRestoreBanner(p){const n=Object.keys(p.ans).length,ts=p.ts?new Date(p.ts):null;const d=document.createElement('div');d.id='rstBannerHost';d.innerHTML=`<div class="rst-banner"><div class="rst-ic">📂</div><div class="rst-tx"><strong>Hai un questionario in corso.</strong><br>${esc((p.ui&&p.ui.nome)||'senza nome')} · ${n} risposte${ts?' · '+ts.toLocaleDateString('it-IT')+' '+ts.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):''}</div><div class="rst-bt"><button class="btn btn-p btn-sm" onclick="doRestore()">Continua</button><button class="btn btn-s btn-sm" onclick="doDiscard()">Nuovo</button></div></div>`;ap.insertBefore(d,ap.firstChild);}
+function doRestore(){const p=loadPending();if(!p)return;iA();S.ui=Object.assign({nome:'',eta:'',data:''},p.ui||{});S.ans=p.ans;S.meta=p.meta||null;dirty=true;S.screen='hub';R();showToast('Sessione ripristinata','📂');}
+function doDiscard(){Storage.remove(KEY_SESSION);dirty=false;const h=document.getElementById('rstBannerHost');if(h)h.remove();showToast('Nuova sessione','🆕');}
+function getNextSaveNum(){let n=parseInt(Storage.get(KEY_COUNTER)||'0',10);if(isNaN(n))n=0;n+=1;Storage.set(KEY_COUNTER,String(n));return String(n).padStart(3,'0');}
+window.addEventListener('beforeunload',e=>{if(saveTimer){clearTimeout(saveTimer);salva();}if(dirty&&nTot()>0){e.preventDefault();e.returnValue='';return'';}});
+document.getElementById('sndT').addEventListener('click',function(){iA();S.snd=!S.snd;this.textContent=S.snd?'🔊':'🔇';if(S.snd)pSel();});
+window.addEventListener('scroll',()=>document.getElementById('sticky-header').classList.toggle('compact',window.scrollY>70));
+R();
+(function(){const p=loadPending();if(p)showRestoreBanner(p);if(!Storage.available)setTimeout(()=>showToast('Salvataggio non disponibile — ricorda di esportare','⚠','warn'),400);})();
+</script>
+</body>
+</html>
